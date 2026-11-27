@@ -1,0 +1,1804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pewahela | Play & Win</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-primary:#0a0b12;
+  --bg-secondary:#12141f;
+  --bg-input:#1a1d2e;
+  --bg-quick:#181b2b;
+  --text-light:#fff;
+  --text-gray:#6b7280;
+  --primary:#fbbf24;
+  --accent:#a855f7;
+  --accent-dark:#7c3aed;
+  --green:#22c55e;
+  --danger:#ef4444;
+  --border:rgba(255,255,255,0.06);
+  --border-soft:rgba(255,255,255,0.04);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg-primary);color:var(--text-light);min-height:100vh;padding-bottom:80px;overflow-x:hidden}
+.hidden{display:none!important}
+.app-shell{max-width:520px;margin:0 auto;position:relative}
+.top-header{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:var(--bg-primary);border-bottom:1px solid var(--border-soft);position:sticky;top:0;z-index:100}
+.brand-logo{font-family:'Outfit',sans-serif;font-weight:800;font-size:20px;color:#f59e0b;text-decoration:none;cursor:pointer;user-select:none;letter-spacing:-0.3px}
+.header-right{display:flex;align-items:center;gap:8px}
+.header-actions{display:flex;align-items:center;gap:6px}
+.balance-pill{background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.3);border-radius:20px;padding:5px 12px;font-family:'Outfit',sans-serif;font-weight:700;font-size:12px;color:var(--green)}
+.btn-hdr-signup{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,0.15);padding:7px 14px;border-radius:6px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit;letter-spacing:0.03em}
+.btn-hdr-signin{background:#fff;color:#000;border:none;padding:8px 16px;border-radius:6px;font-size:11px;font-weight:800;cursor:pointer;font-family:inherit;letter-spacing:0.03em}
+.btn-hdr-menu{background:transparent;border:none;color:var(--text-light);cursor:pointer;padding:4px;display:flex}
+.history-strip{display:flex;align-items:center;padding:10px 12px;gap:8px;background:var(--bg-primary);border-bottom:1px solid var(--border-soft);overflow:hidden}
+.history-scroll{display:flex;gap:6px;overflow-x:auto;flex:1;scrollbar-width:none}
+.history-scroll::-webkit-scrollbar{display:none}
+.hist-mult{font-family:'Outfit',sans-serif;font-size:12px;font-weight:700;padding:5px 11px;border-radius:20px;white-space:nowrap;flex-shrink:0;border:1px solid}
+.hist-mult.low{color:#3b82f6;background:rgba(59,130,246,0.08);border-color:rgba(59,130,246,0.3)}
+.hist-mult.med{color:#a855f7;background:rgba(168,85,247,0.08);border-color:rgba(168,85,247,0.3)}
+.hist-mult.high{color:#f59e0b;background:rgba(245,158,11,0.08);border-color:rgba(245,158,11,0.35)}
+.btn-history-more{background:transparent;border:none;color:var(--text-gray);cursor:pointer;display:flex;padding:4px}
+.main-content{padding:10px}
+.canvas-card{background:var(--bg-secondary);border:1px solid var(--border-soft);border-radius:14px;overflow:hidden;margin-bottom:12px}
+.canvas-wrapper{position:relative;aspect-ratio:16/10;background:#0b1018;overflow:hidden}
+#aviatorCanvas{width:100%;height:100%;display:block}
+.canvas-hud{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;z-index:5}
+.canvas-hud h2{font-family:'Outfit',sans-serif;font-size:68px;font-weight:900;color:#ffffff !important;letter-spacing:-2px;line-height:1;text-shadow:0 2px 20px rgba(0,0,0,0.8)}
+#aviatorStatusText{font-size:12px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:#ffffff;margin-bottom:12px;text-shadow:0 1px 8px rgba(0,0,0,0.9);opacity:0.85}
+.round-id-stamp{position:absolute;bottom:8px;right:12px;font-size:10px;font-weight:500;color:#4b5563;font-family:monospace;z-index:6;letter-spacing:0.05em}
+.stake-selector-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:10px;background:var(--bg-secondary);padding:4px;border-radius:10px;border:1px solid var(--border-soft)}
+.tab-btn{padding:10px 8px;border-radius:7px;background:transparent;border:none;color:var(--text-gray);font-size:11px;font-weight:700;cursor:pointer;font-family:inherit;letter-spacing:0.05em;text-transform:uppercase}
+.tab-btn.active{background:rgba(168,85,247,0.08);color:#c084fc}
+.bet-consoles-grid{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.bet-console-box{background:var(--bg-secondary);border:1px solid var(--border-soft);border-radius:12px;padding:12px}
+.console-row-main{display:flex;gap:10px;align-items:stretch;margin-bottom:10px}
+.bet-inputs-left{flex:0 0 158px;display:flex;flex-direction:column;gap:6px}
+.bet-input-spin{display:flex;align-items:center;justify-content:space-between;background:var(--bg-input);border-radius:8px;padding:2px;min-height:44px;border:1px solid var(--border-soft)}
+.btn-spin-adj{background:transparent;border:none;color:#9ca3af;width:32px;height:40px;font-size:20px;font-weight:700;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center}
+.btn-spin-adj:active{color:#fff}
+.bet-val-input{background:transparent;border:none;color:#fff;font-family:'Outfit',sans-serif;font-size:18px;font-weight:700;text-align:center;width:70px;outline:none}
+.bet-val-input::-webkit-outer-spin-button,
+.bet-val-input::-webkit-inner-spin-button {-webkit-appearance:none;margin:0}
+.bet-quick-row{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.btn-quick-stake{background:var(--bg-quick);border:1px solid var(--border-soft);color:#9ca3af;padding:7px 2px;border-radius:5px;font-size:10.5px;font-weight:700;cursor:pointer;font-family:inherit}
+.btn-quick-stake:active{background:rgba(255,255,255,0.04);color:#fff}
+.btn-console-action{flex:1;border:none;border-radius:8px;cursor:pointer;font-family:'Outfit',sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:12px 8px;min-height:88px;transition:all 0.15s;position:relative;overflow:hidden}
+.btn-console-action.state-bet{background:linear-gradient(180deg,#22c55e,#16a34a)}
+.btn-console-action.state-cancel{background:linear-gradient(180deg,#ef4444,#b8070f)}
+.btn-console-action.state-cashout{background:linear-gradient(180deg,#fbbf24,#d97706);animation:pulseGlow 0.9s infinite}
+@keyframes pulseGlow{0%,100%{box-shadow:0 0 0 rgba(251,191,36,0.5)}50%{box-shadow:0 0 20px rgba(251,191,36,0.8)}}
+.btn-console-action.state-won{
+  background:linear-gradient(270deg,#fbbf24,#f97316,#ec4899,#a855f7,#3b82f6,#10b981,#fbbf24);
+  background-size:1400% 1400%;
+  animation:wonRainbow 2.5s ease infinite, wonPulse 0.7s ease-in-out infinite;
+}
+@keyframes wonRainbow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes wonPulse{0%,100%{box-shadow:0 0 15px rgba(251,191,36,0.6)}50%{box-shadow:0 0 28px rgba(236,72,153,0.9)}}
+.btn-console-action.state-won .action-btn-lbl{font-size:16px;letter-spacing:0.04em;text-shadow:0 2px 8px rgba(0,0,0,0.5)}
+.btn-console-action.state-queued{background:linear-gradient(180deg,#a855f7,#7c3aed);animation:pulsePurple 1.5s infinite}
+@keyframes pulsePurple{0%,100%{box-shadow:0 0 0 rgba(168,85,247,0.5)}50%{box-shadow:0 0 20px rgba(168,85,247,0.9)}}
+.btn-console-action.state-queued .action-btn-lbl{font-size:11px;letter-spacing:0.03em}
+.action-btn-lbl{font-size:20px;font-weight:800;color:#fff;letter-spacing:0.03em}
+.action-btn-amount{font-size:11.5px;font-weight:700;color:rgba(255,255,255,0.95);font-family:'Outfit',sans-serif}
+.btn-console-action.state-cashout .action-btn-lbl{font-size:24px;font-family:monospace}
+.console-row-auto{display:flex;align-items:center;justify-content:space-between;padding-top:8px;border-top:1px solid var(--border-soft)}
+.auto-toggle-wrap{display:flex;align-items:center;gap:10px;font-size:10.5px;font-weight:700;letter-spacing:0.05em;color:var(--text-gray)}
+.switch-toggle{position:relative;display:inline-block;width:36px;height:20px}
+.switch-toggle input{opacity:0;width:0;height:0}
+.switch-slider{position:absolute;cursor:pointer;inset:0;background:#2a2d3d;border-radius:20px;transition:0.25s}
+.switch-slider:before{content:'';position:absolute;width:16px;height:16px;left:2px;top:2px;background:#fff;border-radius:50%;transition:0.25s}
+.switch-toggle input:checked + .switch-slider{background:var(--accent)}
+.switch-toggle input:checked + .switch-slider:before{transform:translateX(16px)}
+.auto-multiplier-val{width:80px;background:var(--bg-input);border:1px solid var(--border-soft);border-radius:6px;color:#fff;font-family:'Outfit',sans-serif;font-size:12.5px;font-weight:700;padding:6px 10px;text-align:center;outline:none}
+.auto-multiplier-val:disabled{opacity:0.6}
+.glass-card{background:var(--bg-secondary);border:1px solid var(--border-soft);border-radius:12px;padding:16px;margin-bottom:12px}
+.wallet-card-header{margin-bottom:16px}
+.wallet-card-header h3{font-family:'Outfit',sans-serif;font-size:16px;font-weight:800;margin-bottom:4px;color:#fff}
+.wallet-card-header p{font-size:12px;color:var(--text-gray)}
+.form-group{margin-bottom:14px}
+.input-label{display:block;font-size:11px;color:var(--text-gray);font-weight:700;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px}
+.input-with-prefix{display:flex;align-items:center;background:var(--bg-input);border:1px solid var(--border-soft);border-radius:8px;overflow:hidden}
+.input-prefix{padding:12px 14px;font-size:12px;font-weight:700;color:var(--text-gray);border-right:1px solid var(--border-soft);background:rgba(255,255,255,0.02)}
+.input-with-prefix input{flex:1;background:transparent;border:none;color:#fff;padding:12px 14px;font-size:14px;font-family:inherit;outline:none;font-weight:600}
+.btn-primary{width:100%;padding:13px;border:none;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent-dark));color:#fff;font-family:'Outfit',sans-serif;font-size:14px;font-weight:800;cursor:pointer;letter-spacing:0.02em}
+.btn-primary:active{transform:scale(0.98)}
+.btn-primary:disabled{opacity:0.6;cursor:not-allowed}
+.btn-submit-wallet{width:100%;padding:13px;border:none;border-radius:8px;font-family:'Outfit',sans-serif;font-size:14px;font-weight:800;cursor:pointer;letter-spacing:0.02em}
+.btn-submit-deposit{background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff}
+.btn-submit-withdraw{background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff}
+.btn-refresh-balance{background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.3);color:var(--green);padding:7px 14px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px;font-family:inherit}
+.wallet-balance-big{background:linear-gradient(135deg,rgba(168,85,247,0.08),rgba(34,197,94,0.05));border:1px solid var(--border-soft);border-radius:12px;padding:16px;margin-bottom:16px}
+.wallet-balance-big > span{display:block;font-size:11px;color:var(--text-gray);text-transform:uppercase;letter-spacing:0.06em;font-weight:700;margin-bottom:6px}
+.wallet-balance-big h2{font-family:'Outfit',sans-serif;font-size:28px;font-weight:800;color:#fff}
+.transaction-list{display:flex;flex-direction:column;gap:8px;max-height:320px;overflow-y:auto}
+.tx-item{display:flex;justify-content:space-between;align-items:center;background:var(--bg-input);padding:12px;border-radius:10px;border:1px solid var(--border-soft)}
+.tx-info{display:flex;flex-direction:column;gap:3px}
+.tx-type{font-size:12px;font-weight:700;color:#fff}
+.tx-date{font-size:10px;color:var(--text-gray)}
+.tx-amount{font-family:'Outfit',sans-serif;font-size:14px;font-weight:800}
+.tx-amount.deposit-color,.tx-amount.bet-win-color{color:var(--green)}
+.tx-amount.withdraw-color,.tx-amount.bet-loss-color{color:var(--danger)}
+.chat-area{background:var(--bg-secondary);border:1px solid var(--border-soft);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.chat-header{padding:12px 14px;border-bottom:1px solid var(--border-soft)}
+.chat-agent-info{display:flex;align-items:center;gap:10px}
+.chat-avatar-wrapper{position:relative}
+.chat-avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-dark));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:13px}
+.chat-online-dot{position:absolute;bottom:0;right:0;width:10px;height:10px;background:var(--green);border-radius:50%;border:2px solid var(--bg-secondary)}
+.chat-agent-name{display:block;font-size:13px;font-weight:700}
+.chat-status{display:block;font-size:10px;color:var(--green);font-weight:600}
+.chat-messages{padding:14px;display:flex;flex-direction:column;gap:10px;max-height:260px;overflow-y:auto}
+.chat-msg{max-width:80%;padding:10px 14px;border-radius:14px;font-size:12.5px;line-height:1.45;word-wrap:break-word}
+.chat-msg.bot{background:var(--bg-input);align-self:flex-start;border-bottom-left-radius:4px}
+.chat-msg.user{background:var(--accent);color:#fff;align-self:flex-end;border-bottom-right-radius:4px;font-weight:600}
+.chat-input-area{display:flex;gap:6px;padding:10px;border-top:1px solid var(--border-soft)}
+.chat-input-area input{flex:1;background:var(--bg-input);border:none;border-radius:20px;padding:10px 14px;color:#fff;font-size:12px;font-family:inherit;outline:none}
+.chat-send-btn{background:var(--accent);border:none;border-radius:50%;width:40px;height:40px;display:flex;align-items:center;justify-content:center;color:#fff;cursor:pointer}
+.bottom-footer{padding:20px 14px 10px;text-align:center;font-size:11px;color:var(--text-gray);margin-top:14px}
+.bottom-footer p{margin-bottom:6px}
+.bottom-footer .security-text{font-size:10px;color:#4a5568;margin-top:10px}
+.bottom-tab-bar{position:fixed;bottom:0;left:0;right:0;height:70px;background:var(--bg-primary);border-top:1px solid var(--border-soft);display:flex;z-index:100;padding:0 4px;max-width:520px;margin:0 auto}
+.tab-bar-item{flex:1;background:transparent;border:none;color:var(--text-gray);font-size:9px;font-weight:700;cursor:pointer;font-family:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-transform:uppercase;letter-spacing:0.04em;padding:4px}
+.tab-bar-item.active{color:#f59e0b}
+.tab-bar-icon{width:26px;height:26px;display:flex;align-items:center;justify-content:center}
+.color-pink{color:#c084fc}.color-green{color:#22c55e}.color-orange{color:#f59e0b}.color-green-chat{color:#06b6d4}
+.tab-bar-item.center-deposit{flex:0 0 70px}
+.deposit-floating-btn{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-dark));display:flex;align-items:center;justify-content:center;color:#fff;margin-top:-28px;border:3px solid var(--bg-primary)}
+.deposit-floating-lbl{color:#a855f7;font-weight:800}
+.sidebar-drawer{position:fixed;top:0;right:0;bottom:0;width:300px;max-width:85%;background:var(--bg-secondary);z-index:500;border-left:1px solid var(--border);display:flex;flex-direction:column}
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.9);backdrop-filter:blur(6px);z-index:1000;align-items:center;justify-content:center;padding:16px}
+.modal-overlay.active{display:flex}
+.modal-content{background:var(--bg-secondary);border:1px solid var(--border-soft);border-radius:16px;padding:22px;max-width:400px;width:100%;max-height:90vh;overflow-y:auto;animation:modalIn 0.28s ease}
+@keyframes modalIn{from{opacity:0;transform:translateY(24px) scale(0.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+.modal-title{font-family:'Outfit',sans-serif;font-size:19px;font-weight:800;text-align:center;margin-bottom:6px}
+.auth-subtitle{font-size:12px;color:var(--text-gray);text-align:center;margin-bottom:18px}
+.auth-error-msg{background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.3);color:var(--danger);font-size:11px;padding:10px 12px;border-radius:8px;margin-bottom:12px;font-weight:600;text-align:center}
+.auth-input-wrapper{display:flex;align-items:center;background:var(--bg-input);border:1px solid var(--border-soft);border-radius:8px;padding:0 12px}
+.country-flag-prefix{font-size:14px;padding-right:8px;border-right:1px solid var(--border-soft);margin-right:8px}
+.auth-input-field{flex:1;background:transparent;border:none;color:#fff;padding:12px 0;font-size:14px;font-family:inherit;outline:none;font-weight:600}
+.password-eye{background:transparent;border:0;color:#c084fc;font-size:18px;padding:8px;cursor:pointer;flex:0 0 auto}.password-eye:focus-visible{outline:2px solid #a855f7;border-radius:6px}.auth-input-field:focus{outline:none}.auth-input-field::placeholder{color:#777b8c}
+.btn-secondary{background:transparent;color:var(--accent);border:1.5px solid var(--accent);padding:12px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit}
+.auth-switch-btn{background:rgba(168,85,247,0.08)}
+.auth-separator{text-align:center;margin:16px 0;position:relative}
+.auth-separator span{font-size:11px;color:var(--text-gray);background:var(--bg-secondary);padding:0 12px;position:relative}
+.btn-modal-close{width:100%;background:transparent;border:1px solid var(--border-soft);color:var(--text-gray);padding:10px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;margin-top:8px}
+.stk-desc{font-size:11px;color:var(--text-gray)}
+.stk-spinner-wrap{position:relative;width:100px;height:100px;margin:20px auto;display:flex;align-items:center;justify-content:center}
+.stk-spinner{position:absolute;inset:0;border:4px solid rgba(168,85,247,0.15);border-top-color:var(--accent);border-radius:50%;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.stk-timer{font-family:'Outfit',sans-serif;font-size:30px;font-weight:800;color:var(--accent)}
+.stk-success-view{text-align:center}
+.stk-success-icon-wrap{position:relative;width:90px;height:90px;margin:12px auto 18px}
+.stk-success-ring{position:absolute;inset:0;border:3px solid rgba(34,197,94,0.4);border-radius:50%;animation:ringPulse 1.6s infinite}
+@keyframes ringPulse{0%{transform:scale(0.85);opacity:1}100%{transform:scale(1.35);opacity:0}}
+.stk-success-icon{position:absolute;inset:12px;background:rgba(34,197,94,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--green)}
+.stk-success-amount{font-family:'Outfit',sans-serif;font-size:32px;font-weight:800;color:#fff;margin:8px 0 12px}
+
+/* ════════ TOASTS — REDUCED SIZE ════════ */
+.toast-container{position:fixed;top:60px;left:50%;transform:translateX(-50%);z-index:9999;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;width:88%;max-width:380px}
+.toast{background:#181b2b;border:1px solid rgba(34,197,94,0.5);border-radius:10px;padding:8px 12px;display:flex;gap:8px;align-items:center;box-shadow:0 8px 22px rgba(0,0,0,0.6);animation:toastDrop 0.4s cubic-bezier(0.34,1.56,0.64,1);pointer-events:auto;width:100%;position:relative}
+@keyframes toastDrop{0%{opacity:0;transform:translateY(-40px) scale(0.9)}60%{opacity:1;transform:translateY(4px) scale(1.01)}100%{opacity:1;transform:translateY(0) scale(1)}}
+.toast.leaving{animation:toastUp 0.35s ease forwards}
+@keyframes toastUp{to{opacity:0;transform:translateY(-30px) scale(0.9)}}
+.toast-icon{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;flex-shrink:0}
+.toast-body{flex:1;min-width:0}
+.toast-title{font-family:'Outfit',sans-serif;font-size:12px;font-weight:800;color:#fff;line-height:1.2;margin-bottom:1px}
+.toast-desc{font-size:10.5px;color:#a89ec1;font-weight:600;line-height:1.3}
+.toast.toast-error{border-color:rgba(239,68,68,0.5)}
+.toast.toast-error .toast-icon{background:linear-gradient(135deg,#ef4444,#b8070f)}
+.toast.toast-warn{border-color:rgba(251,191,36,0.5)}
+.toast.toast-warn .toast-icon{background:linear-gradient(135deg,#fbbf24,#d97706)}
+.toast.toast-info{border-color:rgba(168,85,247,0.5)}
+.toast.toast-info .toast-icon{background:linear-gradient(135deg,#a855f7,#7c3aed)}
+
+.withdraw-anim-overlay{position:fixed;inset:0;z-index:10000;background:radial-gradient(circle at center,rgba(34,197,94,0.15) 0%,rgba(0,0,0,0.95) 70%);display:none;align-items:center;justify-content:center;padding:20px}
+.withdraw-anim-overlay.show{display:flex}
+.withdraw-anim-box{background:#0d1a14;border:2px solid var(--green);border-radius:24px;padding:32px 24px;max-width:420px;width:100%;text-align:center;animation:popIn 0.5s cubic-bezier(0.34,1.56,0.64,1);position:relative;overflow:hidden}
+@keyframes popIn{0%{opacity:0;transform:scale(0.5) rotate(-5deg)}60%{opacity:1;transform:scale(1.05) rotate(2deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+.withdraw-success-icon{width:100px;height:100px;margin:0 auto 20px;background:linear-gradient(135deg,var(--green),#059669);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:56px;box-shadow:0 0 40px rgba(34,197,94,0.8)}
+.withdraw-success-label{font-size:12px;text-transform:uppercase;letter-spacing:0.15em;color:var(--green);font-weight:800;margin-bottom:8px;display:block}
+.withdraw-success-amt{font-family:'Outfit',sans-serif;font-size:42px;font-weight:900;color:#fff;margin-bottom:8px;display:block}
+.withdraw-success-phone{font-size:16px;color:#fff;font-weight:700;margin-bottom:20px;display:block;font-family:monospace}
+.withdraw-success-msg{font-size:13px;color:#b8b0cf;line-height:1.5;margin-bottom:24px}
+.withdraw-confetti{position:absolute;width:10px;height:10px;border-radius:2px;top:-20px;animation:confettiFall 3s linear infinite}
+@keyframes confettiFall{0%{transform:translateY(-20px) rotate(0);opacity:1}100%{transform:translateY(120vh) rotate(720deg);opacity:0}}
+
+.admin-modal-content{max-width:540px;background:#0d0f1a;border:1px solid var(--border-soft);border-radius:16px;padding:20px;color:#fff}
+.admin-tab-headers{display:flex;gap:4px;border-bottom:1px solid var(--border-soft);margin-bottom:16px;padding-bottom:6px;overflow-x:auto;scrollbar-width:none}
+.admin-tab-headers::-webkit-scrollbar{display:none}
+.admin-tab-btn{flex:1;min-width:80px;background:transparent;border:none;color:var(--text-gray);font-weight:600;font-size:11px;cursor:pointer;padding:6px 0;border-bottom:2px solid transparent;font-family:inherit;white-space:nowrap}
+.admin-tab-btn.active{color:var(--accent);border-bottom-color:var(--accent);font-weight:700}
+.predictor-card{background:rgba(168,85,247,0.03);border:1px solid var(--border-soft);padding:12px 14px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.predictor-card.active{background:rgba(168,85,247,0.1);border:1.5px solid var(--accent)}
+.predictor-card .pred-label{font-size:10px;text-transform:uppercase;font-weight:700;letter-spacing:0.05em;color:var(--text-gray);display:block}
+.predictor-card.active .pred-label{color:var(--accent)}
+.predictor-card .pred-mult{font-size:22px;color:#fff;font-family:'Outfit',sans-serif;font-weight:800}
+.predictor-card.active .pred-mult{font-size:26px;color:var(--accent)}
+.admin-dark-input{width:100%;background:var(--bg-input);border:1px solid var(--border-soft);border-radius:8px;color:#fff;padding:9px 12px;font-size:12px;font-family:inherit;outline:none;box-sizing:border-box}
+.admin-dark-input:focus{border-color:var(--accent)}
+.admin-stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.admin-stat-card{background:rgba(255,255,255,0.02);border:1px solid var(--border-soft);border-radius:10px;padding:8px 10px;text-align:center}
+.admin-stat-label{font-size:9px;color:var(--text-gray);text-transform:uppercase;font-weight:700;display:block;margin-bottom:3px}
+.admin-stat-val{font-family:'Outfit',sans-serif;font-size:14px;font-weight:800;color:#fff}
+.admin-stat-val.text-emerald{color:var(--green)}
+.filter-chips-container{display:flex;gap:5px;margin-bottom:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+.filter-chips-container::-webkit-scrollbar{display:none}
+.filter-chip{flex-shrink:0;background:rgba(255,255,255,0.03);border:1px solid var(--border-soft);color:var(--text-gray);padding:5px 12px;border-radius:20px;font-size:10.5px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap}
+.filter-chip.active{background:rgba(168,85,247,0.15);border-color:var(--accent);color:var(--accent);font-weight:700}
+.admin-table-scroll-wrapper{max-height:320px;overflow-y:auto;border-radius:10px;background:rgba(255,255,255,0.02)}
+.admin-table{width:100%;border-collapse:collapse;font-size:10.5px;text-align:left}
+.admin-table th{color:var(--text-gray);padding:8px 6px;border-bottom:1px solid var(--border-soft);font-weight:700;text-transform:uppercase;font-size:9px;position:sticky;top:0;background:#0d0f1a;z-index:2}
+.admin-table td{padding:8px 6px;border-bottom:1px solid var(--border-soft);color:#ccc}
+.admin-table tr:last-child td{border-bottom:none}
+.topup-presets-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.topup-preset-btn-admin{background:var(--bg-input);border:1px solid var(--border-soft);color:var(--text-gray);padding:6px 2px;font-size:10.5px;font-weight:700;border-radius:6px;cursor:pointer;font-family:inherit}
+.topup-preset-btn-admin:active{background:rgba(34,197,94,0.15);color:var(--green);border-color:var(--green)}
+.admin-quick-credit-btn{background:rgba(34,197,94,0.15);border:1px solid rgba(34,197,94,0.3);color:var(--green);font-size:10px;font-weight:700;padding:4px 8px;border-radius:6px;cursor:pointer;font-family:inherit}
+.admin-lock-section{padding:20px 0 10px;text-align:center}
+.admin-lock-icon{font-size:32px;margin-bottom:8px}
+.admin-lock-title{font-size:14px;font-weight:700;color:#fff;margin-bottom:6px}
+.admin-lock-sub{font-size:11px;color:var(--text-gray);margin-bottom:16px}
+.admin-lock-form{display:flex;gap:8px;max-width:280px;margin:0 auto 12px}
+.admin-lock-err{font-size:10px;color:var(--danger);margin:4px 0 0;display:none}
+.topup-preset-btn{background:var(--bg-input);border:1px solid var(--border-soft);color:var(--text-gray);padding:6px 2px;font-size:10.5px;font-weight:700;border-radius:6px;cursor:pointer;font-family:inherit}
+.topup-preset-btn:active{background:rgba(168,85,247,0.15);color:var(--accent)}
+</style>
+</head>
+<body>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<div class="withdraw-anim-overlay" id="withdrawAnimOverlay">
+  <div class="withdraw-anim-box" id="withdrawAnimBox">
+    <div class="withdraw-success-icon">✅</div>
+    <span class="withdraw-success-label">Withdrawal Successful</span>
+    <span class="withdraw-success-amt" id="withdrawAnimAmount">KES 0.00</span>
+    <span class="withdraw-success-phone" id="withdrawAnimPhone">+254 7XX XXX XXX</span>
+    <span class="withdraw-success-msg">Your funds are on the way to your M-Pesa number.<br>They will arrive within <strong style="color:var(--green)">1-2 minutes</strong>.</span>
+    <button class="btn-primary" onclick="closeWithdrawAnim()" style="background:linear-gradient(135deg,#22c55e,#059669);">Great, Continue Playing! 🎉</button>
+  </div>
+</div>
+
+<div class="app-shell">
+  <header class="top-header">
+    <div class="header-left">
+      <a href="#" class="brand-logo" id="brandLogo">PEWAHELA</a>
+    </div>
+    <div class="header-right">
+      <div class="header-actions">
+        <button class="balance-pill hidden" id="headerBalancePill" onclick="switchMainTab('wallet')"><span id="headerBalanceVal">KES 0.00</span></button>
+        <button class="btn-hdr-signup" id="btnHdrSignup" onclick="openAuthModal('signup')">SIGN-UP</button>
+        <button class="btn-hdr-signin" id="btnHdrSignin" onclick="openAuthModal('signin')">SIGN-IN</button>
+      </div>
+      <button class="btn-hdr-menu" onclick="toggleSidebarMenu()"><svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2.5" fill="none"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+    </div>
+  </header>
+
+  <aside class="sidebar-drawer hidden" id="sidebarDrawer">
+    <div style="padding:16px;border-bottom:1px solid var(--border-soft);display:flex;justify-content:space-between;align-items:center;">
+      <h3 style="font-family:'Outfit';font-size:16px;font-weight:800;">PEWAHELA Menu</h3>
+      <button style="background:transparent;border:none;color:var(--text-gray);font-size:24px;cursor:pointer;" onclick="toggleSidebarMenu()">×</button>
+    </div>
+    <div style="padding:16px;flex:1;overflow-y:auto;">
+      <div id="drawerUserInfo" style="margin-bottom:12px;padding:10px 12px;background:rgba(255,255,255,0.03);border:1px solid var(--border-soft);border-radius:8px;"><div style="font-size:11px;color:var(--text-gray);">Guest Mode</div></div>
+      <div style="background:rgba(34,197,94,0.06);border:1px solid rgba(34,197,94,0.2);border-radius:10px;padding:12px;display:flex;justify-content:space-between;align-items:center;font-size:12px;margin-bottom:16px;"><span>Balance:</span><strong id="drawerBalanceVal" style="color:var(--green);font-family:'Outfit';font-size:15px;">KES 0.00</strong></div>
+      <div style="display:flex;flex-direction:column;gap:4px;">
+        <a href="#" onclick="event.preventDefault();toggleSidebarMenu();switchMainTab('game')" style="color:#fff;text-decoration:none;padding:12px 14px;border-radius:8px;font-size:13px;font-weight:600;border:1px solid var(--border-soft);">🚀 Play Aviator</a>
+        <a href="#" onclick="event.preventDefault();toggleSidebarMenu();switchMainTab('wallet')" style="color:#fff;text-decoration:none;padding:12px 14px;border-radius:8px;font-size:13px;font-weight:600;border:1px solid var(--border-soft);">💳 Wallet</a>
+        <a href="#" onclick="event.preventDefault();toggleSidebarMenu();openDepositModal()" style="color:#fff;text-decoration:none;padding:12px 14px;border-radius:8px;font-size:13px;font-weight:600;border:1px solid var(--border-soft);">⚡ Deposit</a>
+        <a href="#" id="drawerAuthLink" onclick="event.preventDefault();toggleSidebarMenu();if(currentUser){logoutUser()}else{openAuthModal('signin')}" style="color:#fff;text-decoration:none;padding:12px 14px;border-radius:8px;font-size:13px;font-weight:600;border:1px solid var(--border-soft);">🔐 Sign In / Register</a>
+      </div>
+    </div>
+  </aside>
+
+  <div class="history-strip"><div class="history-scroll" id="aviatorHistory"></div></div>
+
+  <main class="main-content">
+    <div id="aviatorGameView">
+      <div class="canvas-card">
+        <div class="canvas-wrapper">
+          <canvas id="aviatorCanvas" width="600" height="375"></canvas>
+          <div class="round-id-stamp" id="aviatorRoundId">ROUND ID: #0</div>
+          <div class="canvas-hud"><span id="aviatorStatusText"></span><h2 id="aviatorMultiplierVal">1.00</h2></div>
+        </div>
+      </div>
+
+      <div class="stake-selector-tabs">
+        <button class="tab-btn active" onclick="switchBetConsoleTab('selector', event)">STAKE SELECTOR</button>
+        <button class="tab-btn" onclick="switchBetConsoleTab('ai', event)">AI CHAT SUPPORT</button>
+      </div>
+
+      <div class="bet-consoles-grid" id="stakeSelectorPanel">
+        <div class="bet-console-box">
+          <div class="console-row-main">
+            <div class="bet-inputs-left">
+              <div class="bet-input-spin">
+                <button class="btn-spin-adj" onclick="adjustConsoleBet('A', -50)">-</button>
+                <input type="number" id="betAmountA" class="bet-val-input" value="400" min="400">
+                <button class="btn-spin-adj" onclick="adjustConsoleBet('A', 50)">+</button>
+              </div>
+              <div class="bet-quick-row">
+                <button class="btn-quick-stake" onclick="setConsoleBet('A',400)">400</button>
+                <button class="btn-quick-stake" onclick="setConsoleBet('A',600)">600</button>
+                <button class="btn-quick-stake" onclick="setConsoleBet('A',800)">800</button>
+                <button class="btn-quick-stake" onclick="setConsoleBet('A',1000)">1000</button>
+              </div>
+            </div>
+            <button class="btn-console-action state-bet" id="btnActionA" onclick="handleConsoleAction('A')"><span class="action-btn-lbl">BET</span><span class="action-btn-amount">400.00 KES</span></button>
+          </div>
+          <div class="console-row-auto">
+            <div class="auto-toggle-wrap"><span>AUTO CASH OUT</span><label class="switch-toggle"><input type="checkbox" id="autoToggleA" onchange="toggleAutoCashout('A')"><span class="switch-slider"></span></label></div>
+            <input type="number" id="autoValA" class="auto-multiplier-val" value="1.20" step="0.1" disabled>
+          </div>
+        </div>
+
+        <div class="bet-console-box">
+          <div class="console-row-main">
+            <div class="bet-inputs-left">
+              <div class="bet-input-spin">
+                <button class="btn-spin-adj" onclick="adjustConsoleBet('B', -50)">-</button>
+                <input type="number" id="betAmountB" class="bet-val-input" value="400" min="400">
+                <button class="btn-spin-adj" onclick="adjustConsoleBet('B', 50)">+</button>
+              </div>
+              <div class="bet-quick-row">
+                <button class="btn-quick-stake" onclick="setConsoleBet('B',400)">400</button>
+                <button class="btn-quick-stake" onclick="setConsoleBet('B',600)">600</button>
+                <button class="btn-quick-stake" onclick="setConsoleBet('B',800)">800</button>
+                <button class="btn-quick-stake" onclick="setConsoleBet('B',1000)">1000</button>
+              </div>
+            </div>
+            <button class="btn-console-action state-bet" id="btnActionB" onclick="handleConsoleAction('B')"><span class="action-btn-lbl">BET</span><span class="action-btn-amount">400.00 KES</span></button>
+          </div>
+          <div class="console-row-auto">
+            <div class="auto-toggle-wrap"><span>AUTO CASH OUT</span><label class="switch-toggle"><input type="checkbox" id="autoToggleB" onchange="toggleAutoCashout('B')"><span class="switch-slider"></span></label></div>
+            <input type="number" id="autoValB" class="auto-multiplier-val" value="1.20" step="0.1" disabled>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card hidden" id="aiSupportPanel" style="padding:0;overflow:hidden;">
+        <div class="chat-area">
+          <div class="chat-header">
+            <div class="chat-agent-info">
+              <div class="chat-avatar-wrapper"><div class="chat-avatar">AI</div><span class="chat-online-dot"></span></div>
+              <div><span class="chat-agent-name">Kash Assistant</span><span class="chat-status">Active Now</span></div>
+            </div>
+          </div>
+          <div class="chat-messages" id="chatMessages"></div>
+          <form class="chat-input-area" onsubmit="sendUserMessage(event, 'chatMessages')"><input type="text" placeholder="Type a message..." required autocomplete="off"><button type="submit" class="chat-send-btn"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.5" fill="none"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg></button></form>
+        </div>
+      </div>
+    </div>
+
+    <div class="glass-card hidden" id="walletSection">
+      <div class="wallet-card-header"><h3>PEWAHELA Wallet</h3><p>Fund or cash out your gaming account</p></div>
+      <div class="wallet-balance-big">
+        <span>Account Wallet Balance</span>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <h2 id="walletBalanceVal">KES 0.00</h2>
+          <button class="btn-refresh-balance" onclick="fetchSharedState().then(updateBalanceUI)">🔄 Sync</button>
+        </div>
+      </div>
+      <button class="btn-submit-wallet btn-submit-deposit" onclick="openDepositModal()" style="margin-bottom:20px;font-size:15px;padding:16px;">⚡ DEPOSIT VIA M-PESA STK PUSH</button>
+      <form onsubmit="handleWithdrawSubmit(event)">
+        <h4 style="font-family:'Outfit';font-size:13px;margin-bottom:14px;letter-spacing:0.04em;text-transform:uppercase;color:var(--text-gray);">Request Withdrawal</h4>
+        <div class="form-group"><label class="input-label">Amount (KES)</label><div class="input-with-prefix"><span class="input-prefix">KES</span><input type="number" id="withdrawAmount" placeholder="Min 5000" min="5000" required></div></div>
+        <div class="form-group"><label class="input-label">M-Pesa Number</label><div class="input-with-prefix"><span class="input-prefix">+254</span><input type="tel" id="withdrawPhone" placeholder="7XXXXXXXX" required></div></div>
+        <button type="submit" class="btn-submit-wallet btn-submit-withdraw">Submit Payout Request</button>
+      </form>
+      <div style="margin-top:24px;border-top:1px solid var(--border-soft);padding-top:16px;">
+        <h4 style="font-family:'Outfit';font-size:13px;margin-bottom:12px;color:var(--text-gray);text-transform:uppercase;letter-spacing:0.04em;">Transactions</h4>
+        <div class="transaction-list" id="txList"><p style="text-align:center;color:var(--text-gray);font-size:12px;padding:16px;">No transactions yet</p></div>
+      </div>
+    </div>
+
+    <div class="hidden" id="chatView">
+      <div class="chat-area">
+        <div class="chat-header">
+          <div class="chat-agent-info">
+            <div class="chat-avatar-wrapper"><div class="chat-avatar">AI</div><span class="chat-online-dot"></span></div>
+            <div><span class="chat-agent-name">Kash Assistant</span><span class="chat-status">Active Now</span></div>
+          </div>
+        </div>
+        <div class="chat-messages" id="chatMessagesMain"></div>
+        <form class="chat-input-area" onsubmit="sendUserMessage(event, 'chatMessagesMain')"><input type="text" placeholder="Type a message..." required autocomplete="off"><button type="submit" class="chat-send-btn"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.5" fill="none"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg></button></form>
+      </div>
+    </div>
+  </main>
+
+  <footer class="bottom-footer">
+    <p style="font-size:11px;max-width:320px;margin:0 auto 10px;">Automated M-Pesa push API systems hosted for local multiplayer crash gaming.</p>
+    <p>© 2026 PEWAHELA Gaming Ltd. Strictly 18+ to play.</p>
+    <p class="security-text">🔒 Powered by Spribe</p>
+  </footer>
+
+  <nav class="bottom-tab-bar">
+    <button class="tab-bar-item" onclick="switchMainTab('wallet')" id="navTabWallet"><div class="tab-bar-icon color-green"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="4" width="20" height="16" rx="2"></rect><line x1="12" y1="4" x2="12" y2="20"></line></svg></div><span>WALLET</span></button>
+    <button class="tab-bar-item active" onclick="switchMainTab('game')" id="navTabGame"><div class="tab-bar-icon color-pink"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg></div><span>PLAY GAME</span></button>
+    <button class="tab-bar-item center-deposit" onclick="openDepositModal()"><div class="deposit-floating-btn"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></div><span class="deposit-floating-lbl">DEPOSIT</span></button>
+    <button class="tab-bar-item" onclick="switchMainTab('chat')" id="navTabChat"><div class="tab-bar-icon color-green-chat"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></div><span>CHAT/RAIN</span></button>
+  </nav>
+</div>
+
+<div class="modal-overlay" id="stkModal">
+  <div class="modal-content">
+    <div id="stkInputView">
+      <h3 class="modal-title">Deposit via M-Pesa</h3>
+      <p class="auth-subtitle">Enter your details to initiate an M-Pesa STK PIN prompt.</p>
+      <form onsubmit="handleDepositSubmit(event)">
+        <div class="form-group">
+          <label class="input-label">Amount (KES)</label>
+          <div class="input-with-prefix"><span class="input-prefix">KES</span><input type="number" id="depositAmount" placeholder="Min 300" min="300" required></div>
+          <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:8px;">
+            <button type="button" class="topup-preset-btn" onclick="document.getElementById('depositAmount').value=300">300</button>
+            <button type="button" class="topup-preset-btn" onclick="document.getElementById('depositAmount').value=500">500</button>
+            <button type="button" class="topup-preset-btn" onclick="document.getElementById('depositAmount').value=1000">1K</button>
+            <button type="button" class="topup-preset-btn" onclick="document.getElementById('depositAmount').value=2500">2.5K</button>
+            <button type="button" class="topup-preset-btn" onclick="document.getElementById('depositAmount').value=5000">5K</button>
+          </div>
+        </div>
+        <div class="form-group"><label class="input-label">M-Pesa Number</label><div class="input-with-prefix"><span class="input-prefix">+254</span><input type="tel" id="depositPhone" placeholder="7XXXXXXXX" required></div><small class="stk-desc" style="margin-top:6px;display:block;">Enter 07XXXXXXXX, 7XXXXXXXX or 2547XXXXXXXX</small></div>
+        <button type="submit" class="btn-primary" id="depositBtn" style="width:100%;margin-top:20px;">Send STK Push Prompt</button>
+        <button type="button" class="btn-modal-close" onclick="closeDepositModal()">Cancel</button>
+      </form>
+    </div>
+    <div id="stkLoadingView" class="hidden">
+      <h3 class="modal-title">STK Push Sent</h3>
+      <div class="stk-spinner-wrap"><div class="stk-spinner"></div><div class="stk-timer" id="timerVal">60</div></div>
+      <p class="auth-subtitle" style="margin-bottom:8px;">Check your phone for the <b style="color:#fff;">M-Pesa PIN prompt</b>.</p>
+      <p class="auth-subtitle">Input your PIN and press OK.</p>
+      <div id="stkLoadingStatus" style="text-align:center;font-size:11px;color:var(--text-gray);margin-top:12px;">Checking payment status...</div>
+      <button type="button" class="btn-modal-close" onclick="closeDepositModal()">Close</button>
+    </div>
+    <div id="stkSuccessView" class="hidden stk-success-view">
+      <div class="stk-success-icon-wrap"><div class="stk-success-ring"></div><div class="stk-success-icon"><svg viewBox="0 0 24 24" width="38" height="38" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div></div>
+      <h3 class="modal-title" style="color:var(--green);margin-bottom:6px;">Deposit Confirmed!</h3>
+      <div class="stk-success-amount" id="stkSuccessAmount">KES 300.00</div>
+      <p class="auth-subtitle" style="margin-bottom:20px;">Funds have been credited to your wallet.</p>
+      <button type="button" class="btn-primary" onclick="closeDepositModal()">Continue Playing</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="authModal">
+  <div class="modal-content">
+    <div id="authSignInView">
+      <h3 class="modal-title">Welcome Back</h3>
+      <p class="auth-subtitle">Sign in to your account</p>
+      <form onsubmit="handleSignInSubmit(event)">
+        <div id="signInError" class="auth-error-msg hidden"></div>
+        <div class="form-group"><label class="input-label">Phone Number</label><div class="auth-input-wrapper"><span class="country-flag-prefix">🇰🇪</span><input type="tel" id="signInPhone" class="auth-input-field" placeholder="07XXXXXXXX" required></div></div>
+        <div class="form-group"><label class="input-label">6-Digit Password</label><div class="auth-input-wrapper"><input type="password" id="signInPassword" class="auth-input-field" placeholder="Enter 6-digit password" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" autocomplete="current-password" required><button type="button" class="password-eye" onclick="togglePasswordVisibility('signInPassword',this)" aria-label="Show password">👁</button></div></div>
+        <button type="submit" class="btn-primary" style="width:100%;margin-top:20px;background:linear-gradient(135deg,#22c55e,#059669);">SIGN IN</button>
+        <div class="auth-separator"><span>Don't have an account?</span></div>
+        <button type="button" class="btn-secondary auth-switch-btn" onclick="showAuthView('signup')" style="width:100%;">CREATE NEW ACCOUNT</button>
+        <button type="button" class="btn-modal-close" onclick="closeAuthModal()">Cancel</button>
+      </form>
+    </div>
+    <div id="authSignUpView" class="hidden">
+      <h3 class="modal-title">Create Account</h3>
+      <p class="auth-subtitle">Join PEWAHELA</p>
+      <form onsubmit="handleSignUpSubmit(event)">
+        <div id="signUpError" class="auth-error-msg hidden"></div>
+        <div class="form-group"><label class="input-label">Phone Number</label><div class="auth-input-wrapper"><span class="country-flag-prefix">🇰🇪</span><input type="tel" id="signUpPhone" class="auth-input-field" placeholder="07XXXXXXXX" required></div></div>
+        <div class="form-group"><label class="input-label">Create 6-Digit Password</label><div class="auth-input-wrapper"><input type="password" id="signUpPassword" class="auth-input-field" placeholder="Exactly 6 digits" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" autocomplete="new-password" required><button type="button" class="password-eye" onclick="togglePasswordVisibility('signUpPassword',this)" aria-label="Show password">👁</button></div></div>
+        <div class="form-group"><label class="input-label">Confirm Password</label><div class="auth-input-wrapper"><input type="password" id="signUpConfirmPassword" class="auth-input-field" placeholder="Re-enter 6-digit password" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" autocomplete="new-password" required><button type="button" class="password-eye" onclick="togglePasswordVisibility('signUpConfirmPassword',this)" aria-label="Show confirmation password">👁</button></div><small id="passwordMatchHint" class="stk-desc" aria-live="polite"></small></div>
+        <button type="submit" class="btn-primary" style="width:100%;margin-top:20px;background:linear-gradient(135deg,#22c55e,#059669);">SIGN UP</button>
+        <div class="auth-separator"><span>Already have an account?</span></div>
+        <button type="button" class="btn-secondary auth-switch-btn" onclick="showAuthView('signin')" style="width:100%;">SIGN IN</button>
+        <button type="button" class="btn-modal-close" onclick="closeAuthModal()">Cancel</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="adminPredictorModal">
+  <div class="modal-content admin-modal-content">
+    <h3 class="modal-title" style="color:var(--accent);font-size:18px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:14px;">🚀 PEWAHELA Admin Control Center</h3>
+    <div class="admin-tab-headers">
+      <button class="admin-tab-btn active" id="adminTabBtnPredictor" onclick="switchAdminTab('predictor')">Predictor</button>
+      <button class="admin-tab-btn" id="adminTabBtnDeposits" onclick="switchAdminTab('deposits')">Deposits</button>
+      <button class="admin-tab-btn" id="adminTabBtnUsers" onclick="switchAdminTab('users')">👥 Users & Bal</button>
+      <button class="admin-tab-btn" id="adminTabBtnSettings" onclick="switchAdminTab('settings')">System Settings</button>
+    </div>
+
+    <div id="adminTabContentPredictor" class="admin-tab-content">
+      <p class="auth-subtitle" style="font-size:12px;margin-bottom:16px;">Displays the upcoming fly-away points. Synced across all devices.</p>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px;">
+        <div class="predictor-card active"><div><span class="pred-label">Active Round</span><span style="font-size:12px;color:#fff;font-weight:500;">Next Fly-Away</span></div><strong class="pred-mult" id="adminNextCrashVal">x4.09</strong></div>
+        <div class="predictor-card"><div><span class="pred-label">Round +1</span><span style="font-size:12px;color:rgba(255,255,255,0.7);">Upcoming</span></div><strong class="pred-mult" id="adminNextCrashVal2" style="font-size:18px;">x12.43</strong></div>
+        <div class="predictor-card"><div><span class="pred-label">Round +2</span><span style="font-size:12px;color:rgba(255,255,255,0.7);">Upcoming</span></div><strong class="pred-mult" id="adminNextCrashVal3" style="font-size:18px;">x1.66</strong></div>
+      </div>
+      <div class="form-group"><label class="input-label" style="font-size:11px;color:var(--text-gray);">Target Session / Phone</label><input type="text" id="adminTargetPhone" class="admin-dark-input" readonly></div>
+      <button type="button" class="btn-secondary" onclick="fetchAdminNextCrash()" style="width:100%;margin-top:14px;font-weight:700;padding:10px;">Manual Refresh</button>
+    </div>
+
+    <div id="adminTabContentDeposits" class="admin-tab-content hidden">
+      <div id="adminDepositsLock" class="admin-lock-section">
+        <div class="admin-lock-icon">🔒</div>
+        <div class="admin-lock-title">Passcode Protected</div>
+        <div class="admin-lock-sub">Enter admin passcode to view deposits ledger.</div>
+        <div class="admin-lock-form"><input type="password" id="depositsPassInput" class="admin-dark-input" placeholder="Passcode" style="text-align:center;"><button type="button" class="btn-primary" onclick="unlockAdminTab('deposits')" style="padding:8px 16px;font-size:12px;">Unlock</button></div>
+        <p id="depositsLockErr" class="admin-lock-err">Invalid passcode.</p>
+      </div>
+      <div id="adminDepositsContent" class="hidden">
+        <div class="admin-stats-grid">
+          <div class="admin-stat-card"><span class="admin-stat-label">Volume</span><span class="admin-stat-val text-emerald" id="adminFilteredVolumeBadge">KES 0.00</span></div>
+          <div class="admin-stat-card"><span class="admin-stat-label">Count</span><span class="admin-stat-val" id="adminFilteredCountBadge">0</span></div>
+          <div class="admin-stat-card"><span class="admin-stat-label">Today</span><span class="admin-stat-val text-emerald" id="adminTodayVolumeBadge">KES 0.00</span></div>
+        </div>
+        <input type="text" id="adminDepositSearchInput" placeholder="🔍 Search by phone or ref..." oninput="handleDepositSearch(this.value)" class="admin-dark-input" style="margin-bottom:10px;">
+        <div class="filter-chips-container">
+          <button class="filter-chip active" id="chip-all" onclick="setDepositTimeFilter('all', event)">All Time</button>
+          <button class="filter-chip" id="chip-today" onclick="setDepositTimeFilter('today', event)">Today</button>
+          <button class="filter-chip" id="chip-24h" onclick="setDepositTimeFilter('24h', event)">Last 24h</button>
+        </div>
+        <div class="admin-table-scroll-wrapper">
+          <table class="admin-table"><thead><tr><th>Phone</th><th>Amount</th><th>Ref</th><th style="text-align:right;">Time</th></tr></thead><tbody id="adminDepositsTableBody"><tr><td colspan="4" style="text-align:center;padding:24px;color:var(--text-gray);">Loading...</td></tr></tbody></table>
+        </div>
+      </div>
+    </div>
+
+    <div id="adminTabContentUsers" class="admin-tab-content hidden">
+      <div id="adminUsersLock" class="admin-lock-section">
+        <div class="admin-lock-icon">🔒</div>
+        <div class="admin-lock-title">Passcode Protected</div>
+        <div class="admin-lock-sub">Enter admin passcode to manage users.</div>
+        <div class="admin-lock-form"><input type="password" id="usersPassInput" class="admin-dark-input" placeholder="Passcode" style="text-align:center;"><button type="button" class="btn-primary" onclick="unlockAdminTab('users')" style="padding:8px 16px;font-size:12px;">Unlock</button></div>
+        <p id="usersLockErr" class="admin-lock-err">Invalid passcode.</p>
+      </div>
+      <div id="adminUsersContent" class="hidden">
+        <div style="background:rgba(34,197,94,0.04);border:1px solid rgba(34,197,94,0.2);border-radius:12px;padding:12px;margin-bottom:14px;">
+          <h4 style="font-size:12px;color:#22c55e;font-weight:700;margin-bottom:8px;">⚡ Quick Top-Up (Syncs to ALL devices)</h4>
+          <div style="margin-bottom:8px;"><label class="input-label" style="font-size:10px;">Target Phone</label><input type="text" id="adminTopupPhone" placeholder="07XXXXXXXX or 254XXXXXXXXX" class="admin-dark-input"></div>
+          <div style="margin-bottom:10px;"><label class="input-label" style="font-size:10px;">Credit Amount (KES)</label><input type="number" id="adminTopupAmount" placeholder="Enter amount" class="admin-dark-input" style="margin-bottom:6px;"><div class="topup-presets-grid"><button type="button" class="topup-preset-btn-admin" onclick="setTopupAmountPreset(100)">+100</button><button type="button" class="topup-preset-btn-admin" onclick="setTopupAmountPreset(500)">+500</button><button type="button" class="topup-preset-btn-admin" onclick="setTopupAmountPreset(1000)">+1K</button><button type="button" class="topup-preset-btn-admin" onclick="setTopupAmountPreset(2500)">+2.5K</button><button type="button" class="topup-preset-btn-admin" onclick="setTopupAmountPreset(5000)">+5K</button></div></div>
+          <button type="button" onclick="handleAdminTopupSubmit()" style="width:100%;padding:10px;font-weight:700;font-size:12px;border-radius:8px;background:linear-gradient(135deg,#22c55e,#059669);color:#fff;border:none;cursor:pointer;font-family:inherit;">⚡ Credit Single Account</button>
+          <button type="button" onclick="handleAdminTopupAll()" style="width:100%;padding:10px;font-weight:700;font-size:12px;border-radius:8px;background:linear-gradient(135deg,#a855f7,#7c3aed);color:#fff;border:none;cursor:pointer;font-family:inherit;margin-top:6px;">🌟 Credit ALL Registered Users</button>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><h4 style="font-size:12px;color:#fff;font-weight:700;">👥 All Users</h4><span id="adminUsersCountBadge" style="font-size:10px;color:var(--text-gray);font-weight:600;">0 Users</span></div>
+        <input type="text" id="adminUserSearchInput" placeholder="🔍 Search users..." oninput="handleUserSearch(this.value)" class="admin-dark-input" style="margin-bottom:8px;">
+        <div class="admin-table-scroll-wrapper" style="max-height:240px;">
+          <table class="admin-table"><thead><tr><th>Phone</th><th>Balance</th><th style="text-align:right;">Action</th></tr></thead><tbody id="adminUsersTableBody"><tr><td colspan="3" style="text-align:center;padding:24px;color:var(--text-gray);">Loading...</td></tr></tbody></table>
+        </div>
+      </div>
+    </div>
+
+    <div id="adminTabContentSettings" class="admin-tab-content hidden">
+      <div id="adminSettingsLock" class="admin-lock-section">
+        <div class="admin-lock-icon">🔒</div>
+        <div class="admin-lock-title">Passcode Protected</div>
+        <div class="admin-lock-sub">Enter admin passcode to access settings.</div>
+        <div class="admin-lock-form"><input type="password" id="settingsPassInput" class="admin-dark-input" placeholder="Passcode" style="text-align:center;"><button type="button" class="btn-primary" onclick="unlockAdminTab('settings')" style="padding:8px 16px;font-size:12px;">Unlock</button></div>
+        <p id="settingsLockErr" class="admin-lock-err">Invalid passcode.</p>
+      </div>
+      <div id="adminSettingsContent" class="hidden">
+        <form id="adminSettingsForm" onsubmit="handleAdminSettingsSubmit(event)">
+          <div style="border-bottom:1px solid var(--border-soft);padding-bottom:12px;margin-bottom:12px;">
+            <h4 style="font-size:12px;color:var(--accent);font-weight:700;margin-bottom:8px;">📊 Platform Limits</h4>
+            <div style="display:flex;gap:8px;margin-bottom:8px;">
+              <div style="flex:1;"><label class="input-label" style="font-size:10px;">Min Deposit</label><input type="number" id="adminMinDeposit" class="admin-dark-input" required></div>
+              <div style="flex:1;"><label class="input-label" style="font-size:10px;">Min Withdraw</label><input type="number" id="adminMinWithdraw" class="admin-dark-input" required></div>
+              <div style="flex:1;"><label class="input-label" style="font-size:10px;">Min Stake</label><input type="number" id="adminMinStake" class="admin-dark-input" required></div>
+            </div>
+          </div>
+          <div style="border-bottom:1px solid var(--border-soft);padding-bottom:12px;margin-bottom:12px;">
+            <h4 style="font-size:12px;color:var(--accent);font-weight:700;margin-bottom:8px;">🔐 Admin Passcode (Syncs to Every Device)</h4>
+            <input type="text" id="adminNewPasscode" placeholder="Leave blank to keep current" class="admin-dark-input">
+            <p class="stk-desc" style="margin-top:6px;">All devices will require the new passcode. Old one is auto-declined.</p>
+          </div>
+          <button type="submit" class="btn-primary" style="width:100%;padding:11px;font-weight:700;font-size:12px;">💾 Save System Settings</button>
+        </form>
+      </div>
+    </div>
+
+    <button type="button" class="btn-modal-close" onclick="closeAdminPredictorModal()" style="margin-top:14px;">Close Control Center</button>
+  </div>
+</div>
+
+<script>
+const PAYMENT_BACKEND_URL = 'https://tilo-three.vercel.app';
+// Browser-only account and wallet demo state; stored locally on this device.
+const STATE_STORAGE_KEY = 'pewahela_manual_state_v1';
+const MIN_STAKE = 400;
+const MIN_DEPOSIT = 300;
+const MIN_WITHDRAW = 5000;
+const VERIFY_PIN = '1289';
+const LOCAL_PASSCODE_KEY = 'pewahela_passcode';
+const SESSION_KEY = 'pewahelaSession';
+
+// ══════════════════════════════════════════════════════════════════════
+// TIME-SYNC ENGINE
+// ══════════════════════════════════════════════════════════════════════
+const TimeSync = {
+  offset: 0, synced: false, syncing: false,
+  async fetchOnce(url) {
+    const start = Date.now();
+    const res = await fetch(url, { cache: 'no-store' });
+    const end = Date.now();
+    const data = await res.json();
+    let serverMs = null;
+    if (typeof data.unixtime === 'number') serverMs = data.unixtime * 1000;
+    else if (typeof data.unixtime === 'string') serverMs = Number(data.unixtime) * 1000;
+    else if (data.utc_datetime) serverMs = new Date(data.utc_datetime).getTime();
+    else if (data.currentDateTime) serverMs = new Date(data.currentDateTime).getTime();
+    else if (typeof data.timestamp === 'number') serverMs = data.timestamp;
+    if (!serverMs || isNaN(serverMs)) throw new Error('Bad time payload');
+    const latency = (end - start) / 2;
+    return serverMs + latency - end;
+  },
+  async sync(silent) {
+    if (this.syncing) return;
+    this.syncing = true;
+    const endpoints = [
+      'https://worldtimeapi.org/api/ip',
+      'https://timeapi.io/api/Time/current/zone?timeZone=UTC',
+      'https://worldclockapi.com/api/json/utc/now'
+    ];
+    for (const url of endpoints) {
+      try {
+        const off = await this.fetchOnce(url);
+        if (Math.abs(off) < 600000) {
+          this.offset = off; this.synced = true; this.syncing = false;
+          return true;
+        }
+      } catch (e) { console.warn('[TimeSync] Failed', url); }
+    }
+    this.syncing = false;
+    return false;
+  },
+  now() { return Date.now() + this.offset; }
+};
+
+// ══════════════════════════════════════════════════════════════════════
+// ROUND TIMING — MULTIPLIER AND CRASH TIMING LEFT UNCHANGED
+// ══════════════════════════════════════════════════════════════════════
+const ROUND_DURATION_MS = 21000;   // full round: 21s (5s wait + up to 16s flight)
+const WAIT_MS = 5000;              // pre-flight countdown: 5s
+const EPOCH_MS = 1704067200000;
+
+function getRoundNumber(now) { return Math.floor(((now || TimeSync.now()) - EPOCH_MS) / ROUND_DURATION_MS); }
+
+function deterministicCrash(roundNum) {
+  let seed = (roundNum * 2654435761) >>> 0;
+  function rand() {
+    seed = (seed + 0x6D2B79F5) >>> 0;
+    let t = seed;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  }
+  const r1 = rand(), r2 = rand();
+  if (r1 < 0.03) return 1.00;
+  const target = Math.max(1.01, Math.min(150, 0.97 / (1 - r2 * 0.97)));
+  return Math.round(target * 100) / 100;
+}
+
+// Flight duration: 4s (quick crash) to 16s (high multiplier) — faster pace
+function computeFlightMs(crashTarget) {
+  let fraction;
+  if (crashTarget <= 1.10) fraction = 0.10;
+  else if (crashTarget <= 1.30) fraction = 0.20;
+  else if (crashTarget <= 1.50) fraction = 0.30;
+  else if (crashTarget <= 2.00) fraction = 0.45;
+  else if (crashTarget <= 3.00) fraction = 0.60;
+  else if (crashTarget <= 5.00) fraction = 0.75;
+  else if (crashTarget <= 10.0) fraction = 0.90;
+  else fraction = 1.00;
+  return Math.round(4000 + (16000 - 4000) * fraction);
+}
+
+function getGameState(now) {
+  now = now || TimeSync.now();
+  const roundNum = getRoundNumber(now);
+  const roundElapsed = (now - EPOCH_MS) % ROUND_DURATION_MS;
+  const crashTarget = deterministicCrash(roundNum);
+  const flightMs = computeFlightMs(crashTarget);
+  const crashAtElapsed = WAIT_MS + flightMs;
+  let phase, multiplier;
+  if (roundElapsed < WAIT_MS) { phase = 'waiting'; multiplier = 1.00; }
+  else if (roundElapsed < crashAtElapsed) {
+    phase = 'flying';
+    const t = (roundElapsed - WAIT_MS) / flightMs;
+    multiplier = Math.round((1 + (crashTarget - 1) * t) * 100) / 100;
+  } else { phase = 'crashed'; multiplier = crashTarget; }
+  const roundStartAt = EPOCH_MS + roundNum * ROUND_DURATION_MS;
+  const flyingAt = roundStartAt + WAIT_MS;
+  const crashedAt = roundStartAt + crashAtElapsed;
+  const nextRoundAt = roundStartAt + ROUND_DURATION_MS;
+  return { now, roundNum, roundElapsed, phase, multiplier, crashTarget, flightMs, roundStartAt, flyingAt, crashedAt, nextRoundAt };
+}
+
+const gameState = getGameState(TimeSync.now());
+let lastRoundNum = gameState.roundNum;
+let lastPhase = gameState.phase;
+let transitionTimer = null;
+
+let sharedState = { users: {}, balances: {}, deposits: [], passcode: '979254', settings: {} };
+let currentUser = null;
+let balance = 0;
+
+(function restoreSession(){
+  try {
+    const user = JSON.parse(localStorage.getItem('pewahelaUser') || 'null');
+    if (user && user.phone) { currentUser = user; balance = parseFloat(localStorage.getItem('pewahelaRealBalance') || '0.00'); }
+  } catch(e){}
+})();
+
+function getAdminPasscode() { return sharedState.passcode || localStorage.getItem(LOCAL_PASSCODE_KEY) || '979254'; }
+
+const state = {
+  phase: 'waiting', multiplier: 1.00, crashPoint: 2.00, crashTime: 0, history: [],
+  bets: {
+    A: { amount: MIN_STAKE, active: false, cashedOut: false, wonDisplay: false, wonUntil: 0, wonAmount: 0, queued: false, auto: false, autoVal: 1.20, win: 0 },
+    B: { amount: MIN_STAKE, active: false, cashedOut: false, wonDisplay: false, wonUntil: 0, wonAmount: 0, queued: false, auto: false, autoVal: 1.20, win: 0 }
+  },
+  roundId: getRoundNumber(), transactions: [],
+  adminDepositSearch: '', adminUserSearch: ''
+};
+
+function fmtShort(n) { return Number(n).toFixed(2); }
+function fmt(n) { return Number(n).toLocaleString('en-KE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+function normalizePhone(p) { let s = String(p).replace(/\D/g, ''); if (s.startsWith('0')) s = '254' + s.slice(1); if ((s.startsWith('7') || s.startsWith('1')) && s.length === 9) s = '254' + s; return s; }
+function saveUserBalance(phone, bal) { if (!phone) return; const balances = JSON.parse(localStorage.getItem('pewahela_balances') || '{}'); balances[phone] = Number(bal) || 0; localStorage.setItem('pewahela_balances', JSON.stringify(balances)); }
+function loadUserBalance(phone) { if (!phone) return 0; if (sharedState.balances && sharedState.balances[phone] !== undefined) return Number(sharedState.balances[phone]) || 0; const balances = JSON.parse(localStorage.getItem('pewahela_balances') || '{}'); return Number(balances[phone]) || 0; }
+
+function persistManualState() {
+  try { localStorage.setItem(STATE_STORAGE_KEY, JSON.stringify(sharedState)); return true; }
+  catch (e) { console.error('Could not save PEWAHELA browser data:', e); return false; }
+}
+async function fetchSharedState() {
+  // All account and wallet data stays in this browser's localStorage.
+  try {
+    const saved = JSON.parse(localStorage.getItem(STATE_STORAGE_KEY) || 'null');
+    if (saved && typeof saved === 'object') sharedState = { ...sharedState, ...saved };
+    const users = JSON.parse(localStorage.getItem('pewahela_users') || '{}');
+    const balances = JSON.parse(localStorage.getItem('pewahela_balances') || '{}');
+    sharedState.users = { ...(sharedState.users || {}), ...users };
+    sharedState.balances = { ...(sharedState.balances || {}), ...balances };
+    sharedState.passcode = localStorage.getItem(LOCAL_PASSCODE_KEY) || sharedState.passcode || '979254';
+    if (currentUser && sharedState.balances[currentUser.phone] !== undefined) {
+      balance = Number(sharedState.balances[currentUser.phone]) || 0;
+      localStorage.setItem('pewahelaRealBalance', String(balance));
+      updateBalanceUI();
+    }
+    persistManualState();
+    return sharedState;
+  } catch (e) { console.error('Could not load local PEWAHELA data:', e); return sharedState; }
+}
+async function postSharedState(action, payload = {}) {
+  // Compatibility adapter for existing UI actions; no network/server request is made.
+  const phone = payload.phone ? String(payload.phone) : '';
+  sharedState.users = sharedState.users || {};
+  sharedState.balances = sharedState.balances || {};
+  sharedState.deposits = sharedState.deposits || [];
+  sharedState.settings = sharedState.settings || {};
+  if (action === 'register' && phone) {
+    if (sharedState.users[phone]) return { ok: false, error: 'Account already exists' };
+    sharedState.users[phone] = { phone, pass: String(payload.pass || '') };
+    sharedState.balances[phone] = Number(sharedState.balances[phone]) || 0;
+  } else if (action === 'set-balance' && phone) {
+    sharedState.balances[phone] = Number(payload.balance) || 0;
+  } else if (action === 'record-deposit' && phone) {
+    const ref = String(payload.ref || payload.checkout_id || '');
+    if (!sharedState.deposits.some(d => d.ref === ref)) sharedState.deposits.unshift({ ...payload, date: new Date().toLocaleString() });
+  } else if (action === 'credit-user' && phone) {
+    sharedState.balances[phone] = (Number(sharedState.balances[phone]) || 0) + (Number(payload.amount) || 0);
+  } else if (action === 'credit-all') {
+    Object.keys(sharedState.users).forEach(p => { sharedState.balances[p] = (Number(sharedState.balances[p]) || 0) + (Number(payload.amount) || 0); });
+  } else if (action === 'update-settings') {
+    sharedState.settings = { ...sharedState.settings, ...payload };
+  } else if (action === 'change-passcode') {
+    sharedState.passcode = String(payload.newPasscode || sharedState.passcode);
+    localStorage.setItem(LOCAL_PASSCODE_KEY, sharedState.passcode);
+  }
+  localStorage.setItem('pewahela_users', JSON.stringify(sharedState.users));
+  localStorage.setItem('pewahela_balances', JSON.stringify(sharedState.balances));
+  persistManualState();
+  return { ok: true, state: sharedState };
+}
+
+function updateBalanceUI() {
+  const txt = 'KES ' + fmtShort(balance);
+  document.getElementById('headerBalanceVal').textContent = txt;
+  document.getElementById('drawerBalanceVal').textContent = txt;
+  document.getElementById('walletBalanceVal').textContent = txt;
+}
+function renderTx() {
+  const el = document.getElementById('txList');
+  if (!state.transactions.length) { el.innerHTML = '<p style="text-align:center;color:var(--text-gray);font-size:12px;padding:16px;">No transactions yet</p>'; return; }
+  el.innerHTML = state.transactions.slice(0, 20).map(t => { const pos = ['deposit','win','topup'].includes(t.type); return `<div class="tx-item"><div class="tx-info"><span class="tx-type">${t.label}</span><span class="tx-date">${t.date}</span></div><div class="tx-amount ${pos?'deposit-color':'withdraw-color'}">${pos?'+':'-'} KES ${fmtShort(t.amount)}</div></div>`; }).join('');
+}
+function addTx(type, label, amount, phone, ref) {
+  const d = new Date();
+  state.transactions.unshift({ type, label, amount, phone, ref, date: d.toLocaleDateString('en-GB') + ', ' + d.toLocaleTimeString('en-GB', {hour:'2-digit',minute:'2-digit'}) });
+  if (state.transactions.length > 50) state.transactions.pop();
+  renderTx();
+  try { const stored = JSON.parse(localStorage.getItem('pewahela') || '{}'); stored.transactions = state.transactions.slice(0, 50); localStorage.setItem('pewahela', JSON.stringify(stored)); } catch(e) {}
+}
+function updateAuthButtons() {
+  const signup = document.getElementById('btnHdrSignup');
+  const signin = document.getElementById('btnHdrSignin');
+  const pill = document.getElementById('headerBalancePill');
+  const authLink = document.getElementById('drawerAuthLink');
+  if (currentUser) {
+    signup.classList.add('hidden'); signin.classList.add('hidden'); pill.classList.remove('hidden');
+    document.getElementById('drawerUserInfo').innerHTML = `<div style="font-size:11px;color:var(--green);font-weight:700;">${currentUser.phone}</div>`;
+    if (authLink) authLink.textContent = '🚪 Sign Out';
+  } else {
+    signup.classList.remove('hidden'); signin.classList.remove('hidden'); pill.classList.add('hidden');
+    document.getElementById('drawerUserInfo').innerHTML = '<div style="font-size:11px;color:var(--text-gray);">Guest Mode</div>';
+    if (authLink) authLink.textContent = '🔐 Sign In / Register';
+  }
+}
+
+function renderHistory() {
+  const currentRound = getRoundNumber();
+  const arr = [];
+  for (let i = 1; i <= 20; i++) arr.push(deterministicCrash(currentRound - i));
+  document.getElementById('aviatorHistory').innerHTML = arr.map(h => { let cls = 'low'; if (h >= 10) cls = 'high'; else if (h >= 2) cls = 'med'; return `<span class="hist-mult ${cls}">${h.toFixed(2)}x</span>`; }).join('');
+}
+
+function showToast(title, desc, type, emoji) {
+  type = type || 'success'; emoji = emoji || '✓';
+  const c = document.getElementById('toastContainer');
+  const el = document.createElement('div');
+  el.className = 'toast toast-' + type;
+  el.innerHTML = `<div class="toast-icon">${emoji}</div><div class="toast-body"><div class="toast-title">${title}</div>${desc ? '<div class="toast-desc">' + desc + '</div>' : ''}</div>`;
+  c.appendChild(el);
+  while (c.children.length > 2) c.removeChild(c.firstChild);
+  setTimeout(() => { el.classList.add('leaving'); setTimeout(() => el.remove(), 400); }, 3200);
+}
+function toggleSidebarMenu() { document.getElementById('sidebarDrawer').classList.toggle('hidden'); }
+function switchMainTab(tab) {
+  document.querySelectorAll('.tab-bar-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('aviatorGameView').classList.add('hidden');
+  document.getElementById('walletSection').classList.add('hidden');
+  document.getElementById('chatView').classList.add('hidden');
+  if (tab === 'game') { document.getElementById('navTabGame').classList.add('active'); document.getElementById('aviatorGameView').classList.remove('hidden'); }
+  else if (tab === 'wallet') { document.getElementById('navTabWallet').classList.add('active'); document.getElementById('walletSection').classList.remove('hidden'); updateBalanceUI(); renderTx(); }
+  else if (tab === 'chat') { document.getElementById('navTabChat').classList.add('active'); document.getElementById('chatView').classList.remove('hidden'); initChat(); }
+}
+function switchBetConsoleTab(tab, ev) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  if (ev && ev.target) ev.target.classList.add('active');
+  document.getElementById('stakeSelectorPanel').classList.toggle('hidden', tab === 'ai');
+  document.getElementById('aiSupportPanel').classList.toggle('hidden', tab !== 'ai');
+  if (tab === 'ai') initChat();
+}
+
+let brandTapCount = 0;
+let brandTapTimer = null;
+document.getElementById('brandLogo').addEventListener('click', function(e) {
+  e.preventDefault();
+  brandTapCount++;
+  clearTimeout(brandTapTimer);
+  if (brandTapCount >= 10) { brandTapCount = 0; openAdminPredictorModal(); return; }
+  brandTapTimer = setTimeout(() => { brandTapCount = 0; }, 1200);
+});
+
+function adjustConsoleBet(k, delta) {
+  const b = state.bets[k];
+  let newAmt = b.amount + delta;
+  if (newAmt < MIN_STAKE) newAmt = MIN_STAKE;
+  if (newAmt > 100000) newAmt = 100000;
+  b.amount = newAmt;
+  document.getElementById('betAmount' + k).value = newAmt;
+  updateActionButton(k);
+}
+function setConsoleBet(k, v) {
+  let val = parseFloat(v) || MIN_STAKE;
+  if (val < MIN_STAKE) val = MIN_STAKE;
+  const b = state.bets[k];
+  b.amount = val;
+  document.getElementById('betAmount' + k).value = val;
+  updateActionButton(k);
+}
+function clampStakeInput(k, el) {
+  let val = parseFloat(el.value) || MIN_STAKE;
+  if (val < MIN_STAKE) val = MIN_STAKE;
+  el.value = val;
+  state.bets[k].amount = val;
+  updateActionButton(k);
+}
+function toggleAutoCashout(k) {
+  const el = document.getElementById('autoToggle' + k);
+  const valEl = document.getElementById('autoVal' + k);
+  state.bets[k].auto = el.checked;
+  valEl.disabled = !el.checked;
+  if (el.checked) { const v = prompt('Auto cash-out at multiplier:', state.bets[k].autoVal); if (v && !isNaN(v)) { state.bets[k].autoVal = Math.max(1.01, parseFloat(v)); valEl.value = state.bets[k].autoVal; } else { el.checked = false; valEl.disabled = true; state.bets[k].auto = false; } }
+}
+
+function handleConsoleAction(k) {
+  const b = state.bets[k];
+  if (b.queued) {
+    b.queued = false;
+    updateActionButton(k);
+    showToast('Queued Bet Cancelled', 'Removed from next round', 'info', '❌');
+    return;
+  }
+  if (b.active && !b.cashedOut && gameState.phase === 'waiting') {
+    b.active = false; balance += b.amount; updateBalanceUI();
+    saveUserBalance(currentUser ? currentUser.phone : null, balance);
+    addTx('refund', 'Bet Cancelled', b.amount);
+    postSharedState('set-balance', { phone: currentUser.phone, balance });
+    updateActionButton(k);
+    return;
+  }
+  if (b.active && !b.cashedOut && gameState.phase === 'flying') { cashOutBet(k); return; }
+  if (!b.active && !b.queued && !b.wonDisplay) {
+    if (!currentUser) { showToast('Sign In Required', '', 'warn', '⚠️'); openAuthModal('signin'); return; }
+    if (balance < b.amount) { showToast('Insufficient Balance', 'KES ' + fmtShort(balance) + ' available', 'warn', '⚠️'); openDepositModal(); return; }
+    if (gameState.phase === 'flying' || gameState.phase === 'crashed') {
+      b.queued = true; updateActionButton(k);
+      showToast('Bet Queued', 'Will auto-place when next round starts', 'info', '⏳');
+      return;
+    }
+    b.active = true;
+    balance -= b.amount; updateBalanceUI();
+    saveUserBalance(currentUser.phone, balance);
+    addTx('bet', 'Game Bet', b.amount);
+    postSharedState('set-balance', { phone: currentUser.phone, balance });
+    updateActionButton(k);
+    showToast('Bet Placed', fmtShort(b.amount) + ' KES staked', 'success', '🎯');
+  }
+}
+
+function updateActionButton(k) {
+  const b = state.bets[k];
+  const btn = document.getElementById('btnAction' + k);
+  const lbl = btn.querySelector('.action-btn-lbl');
+  const amt = btn.querySelector('.action-btn-amount');
+  btn.classList.remove('state-bet','state-cancel','state-cashout','state-won','state-queued');
+
+  if (b.wonDisplay) { btn.classList.add('state-won'); lbl.textContent = 'WON 🎉'; amt.textContent = '+' + fmtShort(b.wonAmount) + ' KES'; return; }
+  if (b.queued) { btn.classList.add('state-queued'); lbl.textContent = 'WAITING'; amt.textContent = 'NEXT ROUND'; return; }
+  if (b.active && !b.cashedOut) {
+    if (gameState.phase === 'flying') {
+      btn.classList.add('state-cashout');
+      lbl.textContent = gameState.multiplier.toFixed(2) + 'x';
+      amt.textContent = fmtShort(b.amount * gameState.multiplier) + ' KES';
+    } else {
+      btn.classList.add('state-cancel');
+      lbl.textContent = 'CANCEL';
+      amt.textContent = fmtShort(b.amount) + ' KES';
+    }
+    return;
+  }
+  btn.classList.add('state-bet');
+  lbl.textContent = 'BET';
+  amt.textContent = fmtShort(b.amount) + ' KES';
+}
+
+function cashOutBet(k) {
+  const b = state.bets[k];
+  if (!b.active || b.cashedOut) return;
+  b.cashedOut = true;
+  const win = Math.round(b.amount * gameState.multiplier * 100) / 100;
+  b.win = win; b.wonAmount = win; b.wonDisplay = true; b.wonUntil = Date.now() + 3000;
+  balance += win; updateBalanceUI();
+  saveUserBalance(currentUser ? currentUser.phone : null, balance);
+  addTx('win', 'Game Win (' + gameState.multiplier.toFixed(2) + 'x)', win);
+  postSharedState('set-balance', { phone: currentUser.phone, balance });
+  showToast('Cashed Out! 🎉', 'Won KES ' + fmtShort(win) + ' at ' + gameState.multiplier.toFixed(2) + 'x', 'success', '💰');
+  b.active = false; b.cashedOut = false;
+  updateActionButton(k);
+}
+
+function onNewRound(gs) {
+  state.roundId = gs.roundNum;
+  state.multiplier = 1.00;
+  renderHistory();
+  maybeShowWinnerToast(gs.roundNum);
+  ['A','B'].forEach(k => {
+    const b = state.bets[k];
+    b.wonDisplay = false; b.wonAmount = 0; b.win = 0;
+    if (b.queued) {
+      if (currentUser && balance >= b.amount && b.amount >= MIN_STAKE) {
+        b.queued = false; b.active = true;
+        balance -= b.amount; updateBalanceUI();
+        saveUserBalance(currentUser.phone, balance);
+        addTx('bet', 'Game Bet', b.amount);
+        postSharedState('set-balance', { phone: currentUser.phone, balance });
+        showToast('Queued Bet Placed', fmtShort(b.amount) + ' KES staked', 'success', '🎯');
+      } else { b.queued = false; showToast('Queued Bet Cancelled', 'Insufficient balance', 'warn', '⚠️'); }
+    }
+    updateActionButton(k);
+  });
+}
+
+function onCrash(gs) {
+  state.crashPoint = gs.crashTarget;
+  ['A','B'].forEach(k => {
+    const b = state.bets[k];
+    if (b.active && !b.cashedOut) { addTx('bet', 'Game Loss', b.amount); b.active = false; }
+    updateActionButton(k);
+  });
+}
+
+function maybeShowWinnerToast(roundNum) {
+  const seed = deterministicCrash(roundNum * 31 + 11);
+  if (seed > 1.3 && seed < 4.5) {
+    const names = ['Charles','Peter','Alice','Brian','Grace','Achieng','Njoroge','Mwangi'];
+    const idx = Math.floor(seed * 100) % names.length;
+    const amt = 400 + Math.floor((seed * 1000) % 3000);
+    showToast(names[idx] + ' won!', 'Earned KES ' + amt + ' on Aviator', 'success', '🎉');
+  }
+}
+
+function scheduleNextTransition() {
+  if (transitionTimer) { clearTimeout(transitionTimer); transitionTimer = null; }
+  const now = TimeSync.now();
+  const gs = getGameState(now);
+  let nextAt;
+  if (gs.phase === 'waiting') nextAt = gs.flyingAt;
+  else if (gs.phase === 'flying') nextAt = gs.crashedAt;
+  else nextAt = gs.nextRoundAt;
+  const delay = Math.max(1, nextAt - TimeSync.now());
+  transitionTimer = setTimeout(() => {
+    const tgs = getGameState(TimeSync.now());
+    if (tgs.phase === 'waiting' && tgs.roundNum !== lastRoundNum) {
+      lastRoundNum = tgs.roundNum; lastPhase = tgs.phase;
+      onNewRound(tgs);
+    } else if (tgs.phase === 'flying' && lastPhase !== 'flying') { lastPhase = 'flying'; }
+    else if (tgs.phase === 'crashed' && lastPhase !== 'crashed') { lastPhase = 'crashed'; onCrash(tgs); }
+    scheduleNextTransition();
+  }, delay);
+}
+
+function animationTick() {
+  const now = TimeSync.now();
+  const gs = getGameState(now);
+  Object.assign(gameState, gs);
+  state.multiplier = gs.multiplier;
+
+  const hudStatus = document.getElementById('aviatorStatusText');
+  const hudMult = document.getElementById('aviatorMultiplierVal');
+  document.getElementById('aviatorRoundId').textContent = 'ROUND ID: #' + gs.roundNum;
+
+  if (gs.phase === 'waiting') {
+    const remaining = Math.max(0, (WAIT_MS - gs.roundElapsed) / 1000);
+    hudStatus.textContent = 'TAKING OFF IN ' + remaining.toFixed(1) + 'S';
+    hudStatus.style.color = '#ffffff';
+    hudMult.textContent = '1.00';
+  } else if (gs.phase === 'flying') {
+    hudStatus.textContent = '';
+    hudStatus.style.color = '#ffffff';
+    hudMult.textContent = gs.multiplier.toFixed(2);
+  } else {
+    hudStatus.textContent = 'FLEW AWAY';
+    hudStatus.style.color = '#ef4444'; /* RED text */
+    hudMult.textContent = gs.crashTarget.toFixed(2);
+  }
+
+  ['A','B'].forEach(k => {
+    const b = state.bets[k];
+    if (b.wonDisplay && now > b.wonUntil) { b.wonDisplay = false; b.wonAmount = 0; }
+    if (b.active && !b.cashedOut && gs.phase === 'flying') {
+      if (b.auto && gs.multiplier >= b.autoVal) cashOutBet(k);
+      else updateActionButton(k);
+    } else if (!b.active || b.wonDisplay || b.queued) { updateActionButton(k); }
+  });
+  requestAnimationFrame(animationTick);
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) return;
+  const gs = getGameState(TimeSync.now());
+  if (gs.roundNum !== lastRoundNum) {
+    lastRoundNum = gs.roundNum; lastPhase = gs.phase;
+    onNewRound(gs);
+  } else if (gs.phase !== lastPhase) {
+    if (gs.phase === 'crashed') onCrash(gs);
+    lastPhase = gs.phase;
+  }
+  scheduleNextTransition();
+});
+
+// ══════════════════════════════════════════════════════════════════════
+// CANVAS — KwetuBet visual style
+// ══════════════════════════════════════════════════════════════════════
+const canvas = document.getElementById('aviatorCanvas');
+const ctx = canvas.getContext('2d');
+let W = 0, H = 0;
+function resizeCanvas() {
+  const rect = canvas.parentElement.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = rect.width * dpr; canvas.height = rect.height * dpr;
+  canvas.style.width = rect.width + 'px'; canvas.style.height = rect.height + 'px';
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  W = rect.width; H = rect.height;
+}
+
+// Background: dark navy with sunburst + subtle red glow
+function drawBackground() {
+  // Base dark navy
+  const baseGrad = ctx.createLinearGradient(0, 0, W, H);
+  baseGrad.addColorStop(0, '#0d1220');
+  baseGrad.addColorStop(0.5, '#0a0f1c');
+  baseGrad.addColorStop(1, '#070b14');
+  ctx.fillStyle = baseGrad;
+  ctx.fillRect(0, 0, W, H);
+
+  // Sunburst rays from bottom-left corner
+  const cx = 0, cy = H;
+  const maxR = Math.sqrt(W*W + H*H) * 1.2;
+  const rays = 24;
+  for (let i = 0; i < rays; i++) {
+    const a1 = (-Math.PI * 0.5) * (i / rays);
+    const a2 = (-Math.PI * 0.5) * ((i + 1) / rays);
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.arc(cx, cy, maxR, a1, a2);
+    ctx.closePath();
+    if (i % 2 === 0) {
+      ctx.fillStyle = 'rgba(255,255,255,0.014)';
+      ctx.fill();
+    }
+  }
+
+  // Dark red glow at the bottom-left corner
+  const redGrad = ctx.createRadialGradient(W*0.08, H*1.0, 5, W*0.08, H*1.0, W*0.75);
+  redGrad.addColorStop(0, 'rgba(139, 0, 30, 0.45)');
+  redGrad.addColorStop(0.4, 'rgba(90, 0, 20, 0.15)');
+  redGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+  ctx.fillStyle = redGrad;
+  ctx.fillRect(0, 0, W, H);
+
+  // Vignette (darker edges)
+  const vig = ctx.createRadialGradient(W/2, H*0.6, H*0.25, W/2, H*0.6, W*0.85);
+  vig.addColorStop(0, 'rgba(0,0,0,0)');
+  vig.addColorStop(1, 'rgba(0,0,0,0.5)');
+  ctx.fillStyle = vig;
+  ctx.fillRect(0, 0, W, H);
+}
+
+// Small black plane silhouette (matching KwetuBet)
+function drawPlane(x, y, angle) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(angle);
+
+  // Body — solid black
+  ctx.fillStyle = '#000000';
+
+  // Fuselage
+  ctx.beginPath();
+  ctx.moveTo(13, 0);
+  ctx.quadraticCurveTo(11, -3, 5, -3);
+  ctx.lineTo(-8, -3);
+  ctx.lineTo(-12, -1);
+  ctx.lineTo(-12, 1);
+  ctx.lineTo(-8, 3);
+  ctx.lineTo(5, 3);
+  ctx.quadraticCurveTo(11, 3, 13, 0);
+  ctx.closePath();
+  ctx.fill();
+
+  // Top wing
+  ctx.beginPath();
+  ctx.moveTo(0, -3);
+  ctx.lineTo(-7, -11);
+  ctx.lineTo(-3, -11);
+  ctx.lineTo(4, -3);
+  ctx.closePath();
+  ctx.fill();
+
+  // Bottom wing
+  ctx.beginPath();
+  ctx.moveTo(0, 3);
+  ctx.lineTo(-7, 11);
+  ctx.lineTo(-3, 11);
+  ctx.lineTo(4, 3);
+  ctx.closePath();
+  ctx.fill();
+
+  // Tail fin top
+  ctx.beginPath();
+  ctx.moveTo(-9, -3);
+  ctx.lineTo(-13, -7);
+  ctx.lineTo(-11, -3);
+  ctx.closePath();
+  ctx.fill();
+
+  // Tail fin bottom
+  ctx.beginPath();
+  ctx.moveTo(-9, 3);
+  ctx.lineTo(-13, 7);
+  ctx.lineTo(-11, 3);
+  ctx.closePath();
+  ctx.fill();
+
+  // White cockpit dot
+  ctx.fillStyle = '#ffffff';
+  ctx.beginPath();
+  ctx.arc(7, -0.5, 1.6, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.restore();
+}
+
+function drawGame() {
+  drawBackground();
+
+  const startX = W * 0.02;
+  const startY = H * 0.94;
+
+  // Use the actual border of the canvas
+  const maxX = W - 20; // leave a tiny padding so plane doesn't clip out
+  const maxY = H * 0.1; // top edge
+
+  if (gameState.phase === 'waiting') {
+    // Plane sits at the launch position, slightly tilted up
+    const planeX = startX + 40;
+    const planeY = startY - 4;
+    drawPlane(planeX, planeY, -0.35);
+
+    // Small red glow beneath
+    const gl = ctx.createRadialGradient(planeX, planeY, 2, planeX, planeY, 35);
+    gl.addColorStop(0, 'rgba(200, 0, 30, 0.5)');
+    gl.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = gl;
+    ctx.fillRect(planeX - 40, planeY - 40, 80, 80);
+
+    // Ground line
+    ctx.beginPath();
+    ctx.moveTo(startX, startY);
+    ctx.lineTo(W - 20, startY);
+    ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+  } else {
+    const mult = gameState.multiplier;
+
+    // Visual flight is intentionally quicker than the multiplier counter.
+    // The counter/crash calculation above is untouched. The aircraft reaches
+    // the far edge at about 1.90x, while the multiplier keeps its original pace.
+    const edgeProgress = Math.max(0, Math.min(1, (mult - 1) / 0.90));
+    const easedProgress = edgeProgress * edgeProgress * (3 - 2 * edgeProgress);
+    let endX = startX + (maxX - startX) * easedProgress;
+    let endY = startY - (startY - maxY) * easedProgress;
+
+    // After reaching the edge, keep the plane there with a slow, gentle wave.
+    // Use wall-clock time rather than multiplier so the wave speed is constant.
+    if (mult >= 1.90) {
+      endX = maxX;
+      const waveTime = (TimeSync.now() - gameState.flyingAt) / 1000;
+      const wave = Math.sin(waveTime * (2 * Math.PI / 4.8)); // one cycle every 4.8s
+      endY = maxY - wave * 11; // subtle 11px vertical movement
+    }
+
+    // Control point: keeps curve flat then sharply up
+    const ctrlX = startX + (endX - startX) * 0.5;
+    const ctrlY = startY;
+
+    // Fill under the curve (dark red gradient)
+    ctx.beginPath();
+    ctx.moveTo(startX, startY);
+    ctx.quadraticCurveTo(ctrlX, ctrlY, endX, endY);
+    ctx.lineTo(endX, startY);
+    ctx.lineTo(startX, startY);
+    ctx.closePath();
+    const fillGrad = ctx.createLinearGradient(startX, startY, endX, endY);
+    fillGrad.addColorStop(0, 'rgba(139, 0, 30, 0.65)');
+    fillGrad.addColorStop(0.6, 'rgba(120, 0, 25, 0.25)');
+    fillGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    ctx.fillStyle = fillGrad;
+    ctx.fill();
+
+    // Stroke line — solid BLACK
+    ctx.beginPath();
+    ctx.moveTo(startX, startY);
+    ctx.quadraticCurveTo(ctrlX, ctrlY, endX, endY);
+    ctx.strokeStyle = '#000000';
+    ctx.lineWidth = 3.5;
+    ctx.lineCap = 'round';
+    ctx.stroke();
+
+    // Compute plane angle from the curve tangent near the end
+    const tanX = endX - ctrlX;
+    const tanY = endY - ctrlY;
+    const angle = Math.atan2(tanY, tanX);
+
+    if (gameState.phase === 'crashed') {
+      const elapsed = TimeSync.now() - gameState.crashedAt;
+      if (elapsed < 700 && elapsed >= 0) {
+        const ft = elapsed / 700;
+        drawPlane(endX + ft * W * 1.5, endY - ft * H * 1.0, angle - ft * 0.6);
+      }
+    } else {
+      drawPlane(endX, endY, angle);
+    }
+  }
+
+  requestAnimationFrame(drawGame);
+}
+
+// ══════════════════════════════════════════════════════════════════════
+// AUTH / DEPOSIT / WALLET / CHAT / ADMIN
+// ══════════════════════════════════════════════════════════════════════
+function openAuthModal(mode) { document.getElementById('authModal').classList.add('active'); showAuthView(mode); }
+function closeAuthModal() { document.getElementById('authModal').classList.remove('active'); }
+function showAuthView(v) {
+  document.getElementById('authSignInView').classList.toggle('hidden', v !== 'signin');
+  document.getElementById('authSignUpView').classList.toggle('hidden', v !== 'signup');
+  document.getElementById('signInError').classList.add('hidden');
+  document.getElementById('signUpError').classList.add('hidden');
+}
+function togglePasswordVisibility(inputId, button) {
+  const input = document.getElementById(inputId);
+  if (!input) return;
+  const show = input.type === 'password';
+  input.type = show ? 'text' : 'password';
+  button.textContent = show ? '🙈' : '👁';
+  button.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+}
+function showAuthError(el, message) { el.textContent = message; el.classList.remove('hidden'); }
+function checkSignupPasswordMatch() { const p=document.getElementById('signUpPassword')?.value||''; const c=document.getElementById('signUpConfirmPassword')?.value||''; const h=document.getElementById('passwordMatchHint'); if(!h)return; h.textContent=!c?'':(p===c?'Passwords match ✓':'Passwords do not match'); h.style.color=!c?'':(p===c?'#22c55e':'#ef4444'); }
+document.addEventListener('input', function(e){ if(e.target && (e.target.id==='signUpPassword'||e.target.id==='signUpConfirmPassword')) checkSignupPasswordMatch(); });
+function validKenyanPhone(phone) { return /^254[17]\d{8}$/.test(phone); }
+async function handleSignUpSubmit(e) {
+  e.preventDefault();
+  const phone = normalizePhone(document.getElementById('signUpPhone').value.trim());
+  const pass = document.getElementById('signUpPassword').value;
+  const confirmPass = document.getElementById('signUpConfirmPassword').value;
+  const err = document.getElementById('signUpError');
+  err.classList.add('hidden');
+  if (!validKenyanPhone(phone)) { showAuthError(err, 'Enter a valid Kenyan phone number, e.g. 0712345678.'); return; }
+  if (!/^\d{6}$/.test(pass)) { showAuthError(err, 'Your password must contain exactly 6 digits.'); return; }
+  if (pass !== confirmPass) { showAuthError(err, 'Passwords do not match. Please check both fields.'); return; }
+  const localUsers = JSON.parse(localStorage.getItem('pewahela_users') || '{}');
+  if (localUsers[phone] || (sharedState.users && sharedState.users[phone])) { showAuthError(err, 'An account with this phone number already exists. Please sign in.'); return; }
+  localUsers[phone] = { phone, pass };
+  localStorage.setItem('pewahela_users', JSON.stringify(localUsers));
+  await postSharedState('register', { phone, pass });
+  currentUser = { phone }; balance = loadUserBalance(phone);
+  localStorage.setItem('pewahelaUser', JSON.stringify(currentUser));
+  localStorage.setItem('pewahelaRealBalance', String(balance));
+  localStorage.setItem(SESSION_KEY, JSON.stringify({ phone, savedAt: Date.now() }));
+  saveUserBalance(phone, balance);
+  updateBalanceUI(); updateAuthButtons(); closeAuthModal();
+  showToast('Account Created', 'Welcome to PEWAHELA', 'success', '🎉');
+}
+async function handleSignInSubmit(e) {
+  e.preventDefault();
+  const phone = normalizePhone(document.getElementById('signInPhone').value.trim());
+  const pass = document.getElementById('signInPassword').value;
+  const err = document.getElementById('signInError');
+  err.classList.add('hidden');
+  if (!validKenyanPhone(phone)) { showAuthError(err, 'Enter a valid Kenyan phone number, e.g. 0712345678.'); return; }
+  if (!/^\d{6}$/.test(pass)) { showAuthError(err, 'Password must be exactly 6 digits.'); return; }
+  await fetchSharedState();
+  const localUsers = JSON.parse(localStorage.getItem('pewahela_users') || '{}');
+  const user = localUsers[phone] || (sharedState.users && sharedState.users[phone]);
+  if (!user || user.pass !== pass) { showAuthError(err, 'Incorrect phone number or password.'); return; }
+  currentUser = { phone };
+  balance = loadUserBalance(phone);
+  localStorage.setItem('pewahelaUser', JSON.stringify(currentUser));
+  localStorage.setItem('pewahelaRealBalance', String(balance));
+  localStorage.setItem(SESSION_KEY, JSON.stringify({ phone, savedAt: Date.now() }));
+  updateBalanceUI(); updateAuthButtons(); closeAuthModal();
+  showToast('Welcome Back', phone, 'success', '👋');
+}
+function logoutUser() {
+  if (currentUser) saveUserBalance(currentUser.phone, balance);
+  currentUser = null; balance = 0;
+  localStorage.removeItem('pewahelaUser'); localStorage.removeItem('pewahelaRealBalance'); localStorage.removeItem(SESSION_KEY);
+  updateBalanceUI(); updateAuthButtons();
+  showToast('Signed Out', 'Come back soon!', 'info', '👋');
+}
+
+let stkPollInterval = null, stkTimerInterval = null;
+function openDepositModal() {
+  if (!currentUser) { showToast('Sign In Required', '', 'warn', '⚠️'); openAuthModal('signin'); return; }
+  document.getElementById('stkModal').classList.add('active');
+  document.getElementById('stkInputView').classList.remove('hidden');
+  document.getElementById('stkLoadingView').classList.add('hidden');
+  document.getElementById('stkSuccessView').classList.add('hidden');
+  document.getElementById('depositBtn').disabled = false;
+  document.getElementById('depositBtn').textContent = 'Send STK Push Prompt';
+  const phoneInput = document.getElementById('depositPhone');
+  if (currentUser.phone && !phoneInput.value) phoneInput.value = currentUser.phone.slice(3);
+}
+function closeDepositModal() {
+  document.getElementById('stkModal').classList.remove('active');
+  if (stkPollInterval) { clearInterval(stkPollInterval); stkPollInterval = null; }
+  if (stkTimerInterval) { clearInterval(stkTimerInterval); stkTimerInterval = null; }
+}
+async function handleDepositSubmit(e) {
+  e.preventDefault();
+  const amt = Number(document.getElementById('depositAmount').value);
+  const phone = normalizePhone(document.getElementById('depositPhone').value.trim());
+  const btn = document.getElementById('depositBtn');
+  if (!Number.isSafeInteger(amt) || amt < MIN_DEPOSIT) {
+    showToast('Minimum Deposit KES ' + MIN_DEPOSIT, '', 'warn', '⚠️');
+    return;
+  }
+  if (!/^254[17]\d{8}$/.test(phone)) {
+    showToast('Invalid Phone', 'Use 07XXXXXXXX', 'warn', '⚠️');
+    return;
+  }
+  if (!currentUser || !currentUser.phone) {
+    showToast('Sign In Required', 'Please sign in before depositing', 'warn', '⚠️');
+    return;
+  }
+
+  // Freeze the exact amount and account for this payment attempt.
+  const requestedAmount = amt;
+  const depositPhone = phone;
+  const depositUser = String(currentUser.phone);
+  const paymentRef = 'PWH' + Date.now().toString(36).toUpperCase();
+  let depositFinalized = false;
+  let statusCheckInFlight = false;
+  let elapsed = 0;
+
+  document.getElementById('stkInputView').classList.add('hidden');
+  document.getElementById('stkLoadingView').classList.remove('hidden');
+  document.getElementById('stkLoadingStatus').textContent = 'Sending STK prompt for exactly KES ' + requestedAmount + '...';
+
+  let secondsLeft = 150;
+  document.getElementById('timerVal').textContent = secondsLeft;
+  if (stkTimerInterval) clearInterval(stkTimerInterval);
+  stkTimerInterval = setInterval(() => {
+    secondsLeft--;
+    document.getElementById('timerVal').textContent = secondsLeft;
+    if (secondsLeft <= 0 && stkTimerInterval) {
+      clearInterval(stkTimerInterval);
+      stkTimerInterval = null;
+    }
+  }, 1000);
+
+  btn.disabled = true;
+
+  function stopDepositPolling() {
+    depositFinalized = true;
+    if (stkPollInterval) {
+      clearTimeout(stkPollInterval);
+      clearInterval(stkPollInterval);
+      stkPollInterval = null;
+    }
+    if (stkTimerInterval) {
+      clearInterval(stkTimerInterval);
+      stkTimerInterval = null;
+    }
+  }
+
+  function finishAsFailed(message) {
+    if (depositFinalized) return;
+    stopDepositPolling();
+    btn.disabled = false;
+    showToast('Payment Not Completed', message, 'error', '❌');
+    document.getElementById('stkInputView').classList.remove('hidden');
+    document.getElementById('stkLoadingView').classList.add('hidden');
+  }
+
+  try {
+    const response = await fetch(`${PAYMENT_BACKEND_URL}/api/stk-push`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'ngrok-skip-browser-warning': 'true'
+      },
+      body: JSON.stringify({ amount: requestedAmount, phone_number: depositPhone })
+    });
+    const data = await response.json();
+    if (!response.ok || !data.success) {
+      throw new Error(data.message || data.error || 'Failed to start payment.');
+    }
+
+    document.getElementById('stkLoadingStatus').textContent =
+      'STK prompt sent for KES ' + requestedAmount + '. Check your phone and enter your M-Pesa PIN.';
+
+    // Poll sequentially so slow status requests cannot overlap.
+    const checkPaymentStatus = async () => {
+      if (depositFinalized || statusCheckInFlight) return;
+      if (elapsed >= 50) {
+        finishAsFailed('No successful payment was confirmed. You can choose to try another deposit.');
+        return;
+      }
+      statusCheckInFlight = true;
+      elapsed++;
+      try {
+        const statusResponse = await fetch(`${PAYMENT_BACKEND_URL}/api/status`, {
+          headers: { 'ngrok-skip-browser-warning': 'true' },
+          cache: 'no-store'
+        });
+        const statusData = await statusResponse.json();
+        if (!statusResponse.ok) {
+          throw new Error(statusData.message || 'Payment status check failed.');
+        }
+
+        if (statusData.status === true && statusData.response) {
+          const resultCodeValue = statusData.response.ResultCode;
+          const hasResultCode = resultCodeValue !== undefined &&
+            resultCodeValue !== null && resultCodeValue !== '';
+          const resultCode = Number(resultCodeValue);
+          if (hasResultCode && resultCode === 0) {
+            const uniquePaymentRef = String(
+              statusData.response.MpesaReceiptNumber ||
+              statusData.response.CheckoutRequestID ||
+              statusData.response.MerchantRequestID ||
+              paymentRef
+            );
+            const processedKey = 'pewahela_backend_processed_deposits';
+            let processed = [];
+            try { processed = JSON.parse(localStorage.getItem(processedKey) || '[]'); } catch (_) {}
+            if (!Array.isArray(processed)) processed = [];
+            if (processed.includes(uniquePaymentRef)) {
+              stopDepositPolling();
+              document.getElementById('stkLoadingView').classList.add('hidden');
+              document.getElementById('stkSuccessView').classList.remove('hidden');
+              document.getElementById('stkSuccessAmount').textContent = 'KES ' + fmtShort(requestedAmount);
+              showToast('Payment Already Recorded', 'This payment reference was already processed.', 'info', 'ℹ️');
+              return;
+            }
+
+            processed.push(uniquePaymentRef);
+            localStorage.setItem(processedKey, JSON.stringify(processed.slice(-500)));
+            stopDepositPolling();
+            if (!currentUser || String(currentUser.phone) !== depositUser) {
+              showToast('Payment Received', 'Payment succeeded, but the account changed. Contact support with reference ' + uniquePaymentRef + '.', 'warn', '⚠️');
+              return;
+            }
+
+            balance = (Number(balance) || 0) + requestedAmount;
+            updateBalanceUI();
+            saveUserBalance(depositUser, balance);
+            localStorage.setItem('pewahelaRealBalance', String(balance));
+            addTx('deposit', 'M-Pesa Deposit', requestedAmount, depositPhone, uniquePaymentRef);
+            postSharedState('record-deposit', {
+              phone: depositUser,
+              amount: requestedAmount,
+              ref: uniquePaymentRef
+            });
+            postSharedState('set-balance', { phone: depositUser, balance });
+
+            document.getElementById('stkLoadingView').classList.add('hidden');
+            document.getElementById('stkSuccessView').classList.remove('hidden');
+            document.getElementById('stkSuccessAmount').textContent = 'KES ' + fmtShort(requestedAmount);
+            showToast('Deposit Confirmed!', 'KES ' + fmtShort(requestedAmount) + ' credited.', 'success', '🎉');
+            return;
+          }
+          if (hasResultCode && resultCode === 1032) {
+            finishAsFailed('The payment was cancelled. Please try again.');
+            return;
+          }
+          if (hasResultCode && Number.isFinite(resultCode)) {
+            const message = resultCode === 2001
+              ? 'Wrong M-Pesa PIN entered.'
+              : statusData.response.ResultDesc || 'Payment failed.';
+            finishAsFailed(message);
+            return;
+          }
+        }
+
+        document.getElementById('stkLoadingStatus').textContent =
+          'Waiting for M-Pesa confirmation — KES ' + requestedAmount + '. No balance has been added.';
+      } catch (error) {
+        console.error('Payment status polling error:', error);
+        document.getElementById('stkLoadingStatus').textContent =
+          'Still waiting for payment confirmation. No balance has been added.';
+      } finally {
+        statusCheckInFlight = false;
+      }
+
+      if (!depositFinalized) stkPollInterval = setTimeout(checkPaymentStatus, 3000);
+    };
+
+    stkPollInterval = setTimeout(checkPaymentStatus, 3000);
+  } catch (error) {
+    if (stkTimerInterval) {
+      clearInterval(stkTimerInterval);
+      stkTimerInterval = null;
+    }
+    btn.disabled = false;
+    showToast('Payment Request Failed', error && error.message ? error.message : 'Could not reach the payment server.', 'error', '❌');
+    document.getElementById('stkInputView').classList.remove('hidden');
+    document.getElementById('stkLoadingView').classList.add('hidden');
+  }
+}
+
+function handleWithdrawSubmit(e) {
+  e.preventDefault();
+  if (!currentUser) { showToast('Sign In Required', '', 'warn', '⚠️'); return; }
+  const amt = Number(document.getElementById('withdrawAmount').value);
+  const phone = normalizePhone(document.getElementById('withdrawPhone').value);
+  if (amt < MIN_WITHDRAW) { showToast('Min Withdrawal KES ' + fmt(MIN_WITHDRAW), '', 'warn', '⚠️'); return; }
+  if (balance < amt) { showToast('Insufficient Balance', 'You have KES ' + fmtShort(balance), 'warn', '⚠️'); return; }
+  if (phone.length < 12) { showToast('Invalid Phone', '', 'warn', '⚠️'); return; }
+  balance -= amt; updateBalanceUI();
+  saveUserBalance(currentUser.phone, balance);
+  addTx('withdraw', 'M-Pesa Withdrawal', amt);
+  postSharedState('set-balance', { phone: currentUser.phone, balance });
+  showWithdrawAnim(amt, phone);
+  e.target.reset();
+}
+function showWithdrawAnim(amount, phone) {
+  const overlay = document.getElementById('withdrawAnimOverlay');
+  document.getElementById('withdrawAnimAmount').textContent = 'KES ' + fmtShort(amount);
+  document.getElementById('withdrawAnimPhone').textContent = '0' + phone.slice(3);
+  overlay.classList.add('show');
+  const box = document.getElementById('withdrawAnimBox');
+  box.querySelectorAll('.withdraw-confetti').forEach(c => c.remove());
+  const colors = ['#22c55e','#a855f7','#fbbf24','#06b6d4','#ef4444','#ec4899'];
+  for (let i = 0; i < 20; i++) {
+    const c = document.createElement('div');
+    c.className = 'withdraw-confetti';
+    c.style.left = Math.random() * 100 + '%';
+    c.style.background = colors[Math.floor(Math.random() * colors.length)];
+    c.style.animationDelay = (Math.random() * 0.5) + 's';
+    c.style.animationDuration = (2.5 + Math.random() * 1.5) + 's';
+    c.style.width = c.style.height = (6 + Math.random() * 8) + 'px';
+    c.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+    box.appendChild(c);
+  }
+}
+function closeWithdrawAnim() { document.getElementById('withdrawAnimOverlay').classList.remove('show'); }
+
+const chatReplies = ["Hi! I'm Kash. How can I help?","Minimum deposit KES 300. Withdrawals KES 5,000.","Minimum stake KES 400.","Balance credits automatically after M-Pesa payment.","Play responsibly. 18+ only."];
+let chatInitDone = false;
+function initChat() { if (chatInitDone) return; chatInitDone = true; ['chatMessages', 'chatMessagesMain'].forEach(id => { const el = document.getElementById(id); if (el && !el.children.length) { const d = document.createElement('div'); d.className = 'chat-msg bot'; d.textContent = "Hi! I'm Kash. Need help?"; el.appendChild(d); } }); }
+function sendUserMessage(e, targetId) {
+  e.preventDefault();
+  const input = e.target.querySelector('input'); const t = input.value.trim(); if (!t) return;
+  const el = document.getElementById(targetId || 'chatMessagesMain');
+  const d1 = document.createElement('div'); d1.className = 'chat-msg user'; d1.textContent = t; el.appendChild(d1); el.scrollTop = el.scrollHeight;
+  input.value = '';
+  setTimeout(() => { const d2 = document.createElement('div'); d2.className = 'chat-msg bot'; d2.textContent = chatReplies[Math.floor(Math.random() * chatReplies.length)]; el.appendChild(d2); el.scrollTop = el.scrollHeight; }, 800 + Math.random() * 500);
+}
+
+let adminUnlockedTabs = { deposits: false, users: false, settings: false };
+let adminCurrentTab = 'predictor';
+function openAdminPredictorModal() { document.getElementById('adminPredictorModal').classList.add('active'); switchAdminTab('predictor'); refreshAdminPredictor(); document.getElementById('adminTargetPhone').value = currentUser ? currentUser.phone : '—'; }
+function closeAdminPredictorModal() { document.getElementById('adminPredictorModal').classList.remove('active'); }
+function switchAdminTab(tab) {
+  adminCurrentTab = tab;
+  document.querySelectorAll('.admin-tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('adminTabBtn' + tab.charAt(0).toUpperCase() + tab.slice(1)).classList.add('active');
+  document.querySelectorAll('.admin-tab-content').forEach(c => c.classList.add('hidden'));
+  document.getElementById('adminTabContent' + tab.charAt(0).toUpperCase() + tab.slice(1)).classList.remove('hidden');
+  if (tab === 'predictor') { refreshAdminPredictor(); return; }
+  if (!adminUnlockedTabs[tab]) { document.getElementById('admin' + tab.charAt(0).toUpperCase() + tab.slice(1) + 'Lock').classList.remove('hidden'); document.getElementById('admin' + tab.charAt(0).toUpperCase() + tab.slice(1) + 'Content').classList.add('hidden'); document.getElementById(tab + 'PassInput').value = ''; document.getElementById(tab + 'LockErr').style.display = 'none'; document.getElementById(tab + 'PassInput').focus(); return; }
+  document.getElementById('admin' + tab.charAt(0).toUpperCase() + tab.slice(1) + 'Lock').classList.add('hidden');
+  document.getElementById('admin' + tab.charAt(0).toUpperCase() + tab.slice(1) + 'Content').classList.remove('hidden');
+  if (tab === 'deposits') renderAdminDeposits();
+  if (tab === 'users') renderAdminUsers();
+  if (tab === 'settings') renderAdminSettings();
+}
+function unlockAdminTab(tab) {
+  const input = document.getElementById(tab + 'PassInput'); const err = document.getElementById(tab + 'LockErr');
+  if (input.value === getAdminPasscode()) {
+    adminUnlockedTabs[tab] = true;
+    document.getElementById('admin' + tab.charAt(0).toUpperCase() + tab.slice(1) + 'Lock').classList.add('hidden');
+    document.getElementById('admin' + tab.charAt(0).toUpperCase() + tab.slice(1) + 'Content').classList.remove('hidden');
+    if (tab === 'deposits') renderAdminDeposits();
+    if (tab === 'users') renderAdminUsers();
+    if (tab === 'settings') renderAdminSettings();
+    showToast('Unlocked', 'Access granted', 'success', '🔓'); err.style.display = 'none';
+  } else { err.style.display = 'block'; input.value = ''; }
+}
+function refreshAdminPredictor() {
+  const r = getRoundNumber();
+  document.getElementById('adminNextCrashVal').textContent = 'x' + deterministicCrash(r).toFixed(2);
+  document.getElementById('adminNextCrashVal2').textContent = 'x' + deterministicCrash(r + 1).toFixed(2);
+  document.getElementById('adminNextCrashVal3').textContent = 'x' + deterministicCrash(r + 2).toFixed(2);
+}
+setInterval(() => { if (document.getElementById('adminPredictorModal').classList.contains('active') && adminCurrentTab === 'predictor') refreshAdminPredictor(); }, 500);
+function fetchAdminNextCrash() { refreshAdminPredictor(); showToast('Refreshed', 'Latest data loaded', 'info', '🔄'); }
+function renderAdminDeposits() {
+  const tbody = document.getElementById('adminDepositsTableBody');
+  let allDeposits = (sharedState.deposits || []).slice();
+  if (!allDeposits.length) { const local = JSON.parse(localStorage.getItem('pewahela') || '{}'); const localTx = (local.transactions || []).filter(t => t.type === 'deposit'); allDeposits = localTx.map(t => ({ phone: t.phone, amount: t.amount, ref: t.ref, date: t.date })); }
+  if (state.adminDepositSearch) { const q = state.adminDepositSearch.toLowerCase(); allDeposits = allDeposits.filter(d => (d.phone || '').includes(q) || (d.ref || '').toLowerCase().includes(q)); }
+  if (!allDeposits.length) { tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;padding:24px;color:var(--text-gray);">No deposits yet.</td></tr>'; }
+  else { tbody.innerHTML = allDeposits.slice(0, 200).map(d => `<tr><td style="font-family:monospace;">${d.phone || '—'}</td><td style="color:var(--green);font-weight:700;">KES ${fmtShort(d.amount)}</td><td style="font-size:9px;">${d.ref || '—'}</td><td style="font-size:9px;text-align:right;">${d.date || '—'}</td></tr>`).join(''); }
+  const total = allDeposits.reduce((s, d) => s + Number(d.amount || 0), 0);
+  document.getElementById('adminFilteredVolumeBadge').textContent = 'KES ' + fmtShort(total);
+  document.getElementById('adminFilteredCountBadge').textContent = allDeposits.length;
+  document.getElementById('adminTodayVolumeBadge').textContent = 'KES ' + fmtShort(total);
+}
+function handleDepositSearch(v) { state.adminDepositSearch = v.toLowerCase(); renderAdminDeposits(); }
+function setDepositTimeFilter(f, ev) { document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active')); if (ev && ev.target) ev.target.classList.add('active'); renderAdminDeposits(); }
+function renderAdminUsers() {
+  const localUsers = JSON.parse(localStorage.getItem('pewahela_users') || '{}');
+  const allUsers = { ...sharedState.users, ...localUsers };
+  const balances = { ...(sharedState.balances || {}), ...JSON.parse(localStorage.getItem('pewahela_balances') || '{}') };
+  const keys = Object.keys(allUsers).filter(p => !state.adminUserSearch || p.includes(state.adminUserSearch));
+  const tbody = document.getElementById('adminUsersTableBody');
+  if (!keys.length) { tbody.innerHTML = '<tr><td colspan="3" style="text-align:center;padding:24px;color:var(--text-gray);">No users.</td></tr>'; }
+  else { tbody.innerHTML = keys.map(phone => `<tr><td style="font-family:monospace;">${phone}</td><td style="color:var(--green);font-weight:700;">KES ${fmtShort(balances[phone] || 0)}</td><td style="text-align:right;"><button class="admin-quick-credit-btn" onclick="adminQuickCredit('${phone}')">+ Credit</button></td></tr>`).join(''); }
+  document.getElementById('adminUsersCountBadge').textContent = keys.length + ' Users';
+}
+function adminQuickCredit(phone) {
+  const amt = prompt('Credit amount for ' + phone, '500');
+  if (!amt || isNaN(amt)) return;
+  postSharedState('credit-user', { phone, amount: Number(amt) }).then(() => { renderAdminUsers(); showToast('Credited', phone + ' +KES ' + fmtShort(Number(amt)), 'success', '✅'); if (currentUser && currentUser.phone === phone) { balance += Number(amt); updateBalanceUI(); } });
+}
+function handleUserSearch(v) { state.adminUserSearch = v.trim(); renderAdminUsers(); }
+function setTopupAmountPreset(v) { document.getElementById('adminTopupAmount').value = v; }
+async function handleAdminTopupSubmit() {
+  const phone = normalizePhone(document.getElementById('adminTopupPhone').value);
+  const amt = parseFloat(document.getElementById('adminTopupAmount').value);
+  if (!phone || phone.length < 12) { showToast('Invalid Phone', 'Enter 07XXXXXXXX', 'warn', '⚠️'); return; }
+  if (!amt || amt <= 0) { showToast('Invalid Amount', '', 'warn', '⚠️'); return; }
+  await postSharedState('credit-user', { phone, amount: amt });
+  const balances = JSON.parse(localStorage.getItem('pewahela_balances') || '{}');
+  balances[phone] = (Number(balances[phone]) || 0) + amt;
+  localStorage.setItem('pewahela_balances', JSON.stringify(balances));
+  if (currentUser && currentUser.phone === phone) { balance = balances[phone]; updateBalanceUI(); }
+  document.getElementById('adminTopupPhone').value = ''; document.getElementById('adminTopupAmount').value = '';
+  renderAdminUsers();
+  showToast('Balance Credited', phone + ' +KES ' + fmtShort(amt), 'success', '✅');
+}
+async function handleAdminTopupAll() {
+  const amt = parseFloat(document.getElementById('adminTopupAmount').value);
+  if (!amt || amt <= 0) { showToast('Enter Amount', 'Set the amount field', 'warn', '⚠️'); return; }
+  if (!confirm('Credit KES ' + amt + ' to ALL registered users?')) return;
+  await postSharedState('credit-all', { amount: amt });
+  renderAdminUsers();
+  fetchSharedState().then(() => { if (currentUser) { balance = loadUserBalance(currentUser.phone); updateBalanceUI(); } });
+  showToast('All Users Credited 🌟', 'KES ' + fmtShort(amt) + ' added', 'success', '🌟');
+}
+function renderAdminSettings() {
+  const s = sharedState.settings || {};
+  document.getElementById('adminMinDeposit').value = s.minDeposit || 300;
+  document.getElementById('adminMinWithdraw').value = s.minWithdraw || 5000;
+  document.getElementById('adminMinStake').value = s.minStake || 400;
+  document.getElementById('adminNewPasscode').value = '';
+}
+async function handleAdminSettingsSubmit(e) {
+  e.preventDefault();
+  const newSettings = { minDeposit: Number(document.getElementById('adminMinDeposit').value), minWithdraw: Number(document.getElementById('adminMinWithdraw').value), minStake: Number(document.getElementById('adminMinStake').value) };
+  await postSharedState('update-settings', newSettings);
+  const newPass = document.getElementById('adminNewPasscode').value.trim();
+  if (newPass) {
+    if (newPass.length < 4) { showToast('Passcode Too Short', 'Min 4 characters', 'warn', '⚠️'); return; }
+    const pin = prompt('Enter admin PIN to confirm:');
+    if (pin !== VERIFY_PIN) { showToast('Wrong PIN', 'Denied', 'error', '❌'); return; }
+    await postSharedState('change-passcode', { newPasscode: newPass });
+    localStorage.setItem(LOCAL_PASSCODE_KEY, newPass);
+    adminUnlockedTabs = { deposits: false, users: false, settings: false };
+    document.getElementById('adminNewPasscode').value = '';
+    showToast('Passcode Changed', 'Synced everywhere', 'success', '🔐');
+    closeAdminPredictorModal();
+    return;
+  }
+  showToast('Settings Saved', 'Applied instantly', 'success', '✅');
+}
+
+// ══════════════════════════════════════════════════════════════════════
+// BOOT — SILENT SYNC (no notification)
+// ══════════════════════════════════════════════════════════════════════
+async function boot() {
+  try { const d = JSON.parse(localStorage.getItem('pewahela') || 'null'); if (d) state.transactions = d.transactions || []; } catch(e) {}
+  // SILENT first sync (no toast)
+  await TimeSync.sync(true);
+  setInterval(() => TimeSync.sync(true), 30000);
+  await fetchSharedState();
+  if (currentUser) balance = loadUserBalance(currentUser.phone);
+  renderHistory(); updateBalanceUI(); updateAuthButtons(); renderTx();
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+  updateActionButton('A'); updateActionButton('B');
+
+  ['A','B'].forEach(k => {
+    const el = document.getElementById('betAmount' + k);
+    el.addEventListener('blur', () => clampStakeInput(k, el));
+    el.addEventListener('change', () => clampStakeInput(k, el));
+  });
+
+  const gs = getGameState(TimeSync.now());
+  lastRoundNum = gs.roundNum;
+  lastPhase = gs.phase;
+  Object.assign(gameState, gs);
+
+  scheduleNextTransition();
+  animationTick();
+  drawGame();
+}
+boot();
+</script>
+</body>
+</html>

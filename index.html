@@ -443,6 +443,7 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg-primary);col
     <button class="tab-bar-item" onclick="switchMainTab('wallet')" id="navTabWallet"><div class="tab-bar-icon color-green"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="4" width="20" height="16" rx="2"></rect><line x1="12" y1="4" x2="12" y2="20"></line></svg></div><span>WALLET</span></button>
     <button class="tab-bar-item active" onclick="switchMainTab('game')" id="navTabGame"><div class="tab-bar-icon color-pink"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg></div><span>PLAY GAME</span></button>
     <button class="tab-bar-item center-deposit" onclick="openDepositModal()"><div class="deposit-floating-btn"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></div><span class="deposit-floating-lbl">DEPOSIT</span></button>
+    <button class="tab-bar-item" onclick="openPromotionModal()" id="navTabPromotion"><div class="tab-bar-icon color-orange"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.6 13.4 11 3.8A2 2 0 0 0 9.6 3H4a1 1 0 0 0-1 1v5.6a2 2 0 0 0 .6 1.4l9.6 9.6a2 2 0 0 0 2.8 0l4.6-4.6a2 2 0 0 0 0-2.6Z"></path><circle cx="7.5" cy="7.5" r=".5"></circle></svg></div><span>PROMOTION</span></button>
     <button class="tab-bar-item" onclick="switchMainTab('chat')" id="navTabChat"><div class="tab-bar-icon color-green-chat"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></div><span>CHAT/RAIN</span></button>
   </nav>
 </div>
@@ -461,7 +462,7 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg-primary);col
             <h4>Daily Rewards: Extra Free Spins</h4>
             <p>Deposit KES 999 and get 25 extra free spins.</p>
           </div>
-          <button type="button" class="promo-more-btn" onclick="showDepositForm()">MORE</button>
+            <button type="button" class="promo-more-btn" onclick="grabPromo()">GRAB PROMO</button>
         </article>
         <article class="promo-card promo-reward-card">
           <div class="promo-art" role="img" aria-label="Purple and gold daily rewards artwork">
@@ -471,7 +472,7 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg-primary);col
           </div>
           <h4>Daily Rewards: Extra Free Spins</h4>
           <p>Deposit KES 999 and get 25 extra free spins on Dice Deco. Play, spin, and win every day at Pewahela.</p>
-          <button type="button" class="promo-deposit-btn" onclick="showDepositForm()">Continue to deposit <span aria-hidden="true">&#8594;</span></button>
+          <button type="button" class="promo-deposit-btn" onclick="grabPromo()">GRAB PROMO <span aria-hidden="true">&#8594;</span></button>
         </article>
         <p class="promo-terms">Offer availability and terms may vary.</p>
       </div>
@@ -483,9 +484,9 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg-primary);col
       <form onsubmit="handleDepositSubmit(event)">
         <div class="form-group">
           <label class="input-label">Amount (KES)</label>
-          <div class="input-with-prefix"><span class="input-prefix">KES</span><input type="number" id="depositAmount" placeholder="Min 300" min="300" required></div>
-          <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:8px;">
-            <button type="button" class="topup-preset-btn" onclick="document.getElementById('depositAmount').value=300">300</button>
+          <div class="input-with-prefix"><span class="input-prefix">KES</span><input type="number" id="depositAmount" placeholder="Min 200" min="200" required></div>
+          <div id="depositAmountPresets" style="display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:8px;">
+            <button type="button" class="topup-preset-btn" onclick="document.getElementById('depositAmount').value=200">200</button>
             <button type="button" class="topup-preset-btn" onclick="document.getElementById('depositAmount').value=500">500</button>
             <button type="button" class="topup-preset-btn" onclick="document.getElementById('depositAmount').value=1000">1K</button>
             <button type="button" class="topup-preset-btn" onclick="document.getElementById('depositAmount').value=2500">2.5K</button>
@@ -508,7 +509,7 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg-primary);col
     <div id="stkSuccessView" class="hidden stk-success-view">
       <div class="stk-success-icon-wrap"><div class="stk-success-ring"></div><div class="stk-success-icon"><svg viewBox="0 0 24 24" width="38" height="38" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div></div>
       <h3 class="modal-title" style="color:var(--green);margin-bottom:6px;">Deposit Confirmed!</h3>
-      <div class="stk-success-amount" id="stkSuccessAmount">KES 300.00</div>
+      <div class="stk-success-amount" id="stkSuccessAmount">KES 200.00</div>
       <p class="auth-subtitle" style="margin-bottom:20px;">Funds have been credited to your wallet.</p>
       <button type="button" class="btn-primary" onclick="closeDepositModal()">Continue Playing</button>
     </div>
@@ -655,7 +656,7 @@ const PAYMENT_BACKEND_URL = 'https://tilo-three.vercel.app';
 // Browser-only account and wallet demo state; stored locally on this device.
 const STATE_STORAGE_KEY = 'pewahela_manual_state_v1';
 const MIN_STAKE = 400;
-const MIN_DEPOSIT = 300;
+const MIN_DEPOSIT = 200;
 const MIN_WITHDRAW = 5000;
 const VERIFY_PIN = '1289';
 const LOCAL_PASSCODE_KEY = 'pewahela_passcode';
@@ -1444,11 +1445,15 @@ function logoutUser() {
 }
 
 let stkPollInterval = null, stkTimerInterval = null;
-function openDepositModal() {
+function openDepositModal(promoOnly = false) {
   if (!currentUser) { showToast('Sign In Required', '', 'warn', '⚠️'); openAuthModal('signin'); return; }
+  const amountInput = document.getElementById('depositAmount');
+  amountInput.readOnly = promoOnly;
+  if (promoOnly) amountInput.value = '999';
+  document.getElementById('depositAmountPresets').classList.toggle('hidden', promoOnly);
   document.getElementById('stkModal').classList.add('active');
-  document.getElementById('stkPromoView').classList.remove('hidden');
-  document.getElementById('stkInputView').classList.add('hidden');
+  document.getElementById('stkPromoView').classList.add('hidden');
+  document.getElementById('stkInputView').classList.remove('hidden');
   document.getElementById('stkLoadingView').classList.add('hidden');
   document.getElementById('stkSuccessView').classList.add('hidden');
   document.getElementById('depositBtn').disabled = false;
@@ -1456,9 +1461,15 @@ function openDepositModal() {
   const phoneInput = document.getElementById('depositPhone');
   if (currentUser.phone && !phoneInput.value) phoneInput.value = currentUser.phone.slice(3);
 }
-function showDepositForm() {
-  document.getElementById('stkPromoView').classList.add('hidden');
-  document.getElementById('stkInputView').classList.remove('hidden');
+function openPromotionModal() {
+  document.getElementById('stkModal').classList.add('active');
+  document.getElementById('stkPromoView').classList.remove('hidden');
+  document.getElementById('stkInputView').classList.add('hidden');
+  document.getElementById('stkLoadingView').classList.add('hidden');
+  document.getElementById('stkSuccessView').classList.add('hidden');
+}
+function grabPromo() {
+  openDepositModal(true);
 }
 function showDepositPromotions() {
   document.getElementById('stkInputView').classList.add('hidden');
@@ -1699,7 +1710,7 @@ function showWithdrawAnim(amount, phone) {
 }
 function closeWithdrawAnim() { document.getElementById('withdrawAnimOverlay').classList.remove('show'); }
 
-const chatReplies = ["Hi! I'm Kash. How can I help?","Minimum deposit KES 300. Withdrawals KES 5,000.","Minimum stake KES 400.","Balance credits automatically after M-Pesa payment.","Play responsibly. 18+ only."];
+const chatReplies = ["Hi! I'm Kash. How can I help?","Minimum deposit KES 200. Withdrawals KES 5,000.","Minimum stake KES 400.","Balance credits automatically after M-Pesa payment.","Play responsibly. 18+ only."];
 let chatInitDone = false;
 function initChat() { if (chatInitDone) return; chatInitDone = true; ['chatMessages', 'chatMessagesMain'].forEach(id => { const el = document.getElementById(id); if (el && !el.children.length) { const d = document.createElement('div'); d.className = 'chat-msg bot'; d.textContent = "Hi! I'm Kash. Need help?"; el.appendChild(d); } }); }
 function sendUserMessage(e, targetId) {
@@ -1805,7 +1816,7 @@ async function handleAdminTopupAll() {
 }
 function renderAdminSettings() {
   const s = sharedState.settings || {};
-  document.getElementById('adminMinDeposit').value = s.minDeposit || 300;
+  document.getElementById('adminMinDeposit').value = s.minDeposit || 200;
   document.getElementById('adminMinWithdraw').value = s.minWithdraw || 5000;
   document.getElementById('adminMinStake').value = s.minStake || 400;
   document.getElementById('adminNewPasscode').value = '';

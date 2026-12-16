@@ -341,7 +341,7 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg-primary);col
             <div class="bet-inputs-left">
               <div class="bet-input-spin">
                 <button class="btn-spin-adj" onclick="adjustConsoleBet('A', -50)">-</button>
-                <input type="number" id="betAmountA" class="bet-val-input" value="400" min="400">
+                <input type="number" id="betAmountA" class="bet-val-input" value="40" min="400">
                 <button class="btn-spin-adj" onclick="adjustConsoleBet('A', 50)">+</button>
               </div>
               <div class="bet-quick-row">
@@ -484,9 +484,9 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg-primary);col
       <form onsubmit="handleDepositSubmit(event)">
         <div class="form-group">
           <label class="input-label">Amount (KES)</label>
-          <div class="input-with-prefix"><span class="input-prefix">KES</span><input type="number" id="depositAmount" placeholder="Min 200" min="200" required></div>
+          <div class="input-with-prefix"><span class="input-prefix">KES</span><input type="number" id="depositAmount" placeholder="Min 100" min="100" required></div>
           <div id="depositAmountPresets" style="display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:8px;">
-            <button type="button" class="topup-preset-btn" onclick="document.getElementById('depositAmount').value=200">200</button>
+            <button type="button" class="topup-preset-btn" onclick="document.getElementById('depositAmount').value=100">100</button>
             <button type="button" class="topup-preset-btn" onclick="document.getElementById('depositAmount').value=500">500</button>
             <button type="button" class="topup-preset-btn" onclick="document.getElementById('depositAmount').value=1000">1K</button>
             <button type="button" class="topup-preset-btn" onclick="document.getElementById('depositAmount').value=2500">2.5K</button>

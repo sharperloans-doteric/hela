@@ -84,6 +84,7 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg-primary);col
 .action-btn-lbl{font-size:20px;font-weight:800;color:#fff;letter-spacing:0.03em}
 .action-btn-amount{font-size:11.5px;font-weight:700;color:rgba(255,255,255,0.95);font-family:'Outfit',sans-serif}
 .btn-console-action.state-cashout .action-btn-lbl{font-size:24px;font-family:monospace}
+.free-spin-status{font-size:9px;font-weight:800;line-height:1.2;color:#fff4a8;text-align:center}
 .console-row-auto{display:flex;align-items:center;justify-content:space-between;padding-top:8px;border-top:1px solid var(--border-soft)}
 .auto-toggle-wrap{display:flex;align-items:center;gap:10px;font-size:10.5px;font-weight:700;letter-spacing:0.05em;color:var(--text-gray)}
 .switch-toggle{position:relative;display:inline-block;width:36px;height:20px}
@@ -369,7 +370,7 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg-primary);col
                 <button class="btn-quick-stake" onclick="setConsoleBet('A',200)">200</button>
               </div>
             </div>
-            <button class="btn-console-action state-bet" id="btnActionA" onclick="handleConsoleAction('A')"><span class="action-btn-lbl">BET</span><span class="action-btn-amount">40.00 KES</span></button>
+            <button class="btn-console-action state-bet" id="btnActionA" onclick="handleConsoleAction('A')"><span class="action-btn-lbl">BET</span><span class="action-btn-amount">40.00 KES</span><span class="free-spin-status" hidden></span></button>
           </div>
           <div class="console-row-auto">
             <div class="auto-toggle-wrap"><span>AUTO CASH OUT</span><label class="switch-toggle"><input type="checkbox" id="autoToggleA" onchange="toggleAutoCashout('A')"><span class="switch-slider"></span></label></div>
@@ -392,7 +393,7 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg-primary);col
                 <button class="btn-quick-stake" onclick="setConsoleBet('B',200)">200</button>
               </div>
             </div>
-            <button class="btn-console-action state-bet" id="btnActionB" onclick="handleConsoleAction('B')"><span class="action-btn-lbl">BET</span><span class="action-btn-amount">40.00 KES</span></button>
+            <button class="btn-console-action state-bet" id="btnActionB" onclick="handleConsoleAction('B')"><span class="action-btn-lbl">BET</span><span class="action-btn-amount">40.00 KES</span><span class="free-spin-status" hidden></span></button>
           </div>
           <div class="console-row-auto">
             <div class="auto-toggle-wrap"><span>AUTO CASH OUT</span><label class="switch-toggle"><input type="checkbox" id="autoToggleB" onchange="toggleAutoCashout('B')"><span class="switch-slider"></span></label></div>
@@ -487,12 +488,12 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg-primary);col
             <span class="promo-flower" aria-hidden="true"></span><span class="promo-flower second" aria-hidden="true"></span>
             <strong>Aviwin Christmas Offers</strong><p>Grab yours today and enjoy extra free spins.</p>
           </article>
-          <article class="promo-offer"><div class="promo-offer-copy"><strong>KES 149 Deposit</strong><span>Get 5 extra free spins</span></div><button type="button" class="promo-offer-btn" onclick="grabPromo(149)">GRAB OFFER</button></article>
-          <article class="promo-offer"><div class="promo-offer-copy"><strong>KES 199 Deposit</strong><span>Get 8 extra free spins</span></div><button type="button" class="promo-offer-btn" onclick="grabPromo(199)">GRAB OFFER</button></article>
-          <article class="promo-offer"><div class="promo-offer-copy"><strong>KES 299 Deposit</strong><span>Get 10 extra free spins</span></div><button type="button" class="promo-offer-btn" onclick="grabPromo(299)">GRAB OFFER</button></article>
-          <article class="promo-offer"><div class="promo-offer-copy"><strong>KES 499 Deposit</strong><span>Get 15 extra free spins</span></div><button type="button" class="promo-offer-btn" onclick="grabPromo(499)">GRAB OFFER</button></article>
-          <article class="promo-offer"><div class="promo-offer-copy"><strong>KES 799 Deposit</strong><span>Get 20 extra free spins</span></div><button type="button" class="promo-offer-btn" onclick="grabPromo(799)">GRAB OFFER</button></article>
-          <article class="promo-offer"><div class="promo-offer-copy"><strong>KES 999 Deposit</strong><span>Get 25 extra free spins</span></div><button type="button" class="promo-offer-btn" onclick="grabPromo(999)">GRAB OFFER</button></article>
+          <article class="promo-offer"><div class="promo-offer-copy"><strong>KES 149 Deposit</strong><span>Get 5 extra free spins</span></div><button type="button" class="promo-offer-btn" onclick="grabPromo(149,5)">GRAB OFFER</button></article>
+          <article class="promo-offer"><div class="promo-offer-copy"><strong>KES 199 Deposit</strong><span>Get 8 extra free spins</span></div><button type="button" class="promo-offer-btn" onclick="grabPromo(199,8)">GRAB OFFER</button></article>
+          <article class="promo-offer"><div class="promo-offer-copy"><strong>KES 299 Deposit</strong><span>Get 10 extra free spins</span></div><button type="button" class="promo-offer-btn" onclick="grabPromo(299,10)">GRAB OFFER</button></article>
+          <article class="promo-offer"><div class="promo-offer-copy"><strong>KES 499 Deposit</strong><span>Get 15 extra free spins</span></div><button type="button" class="promo-offer-btn" onclick="grabPromo(499,15)">GRAB OFFER</button></article>
+          <article class="promo-offer"><div class="promo-offer-copy"><strong>KES 799 Deposit</strong><span>Get 20 extra free spins</span></div><button type="button" class="promo-offer-btn" onclick="grabPromo(799,20)">GRAB OFFER</button></article>
+          <article class="promo-offer"><div class="promo-offer-copy"><strong>KES 999 Deposit</strong><span>Get 25 extra free spins</span></div><button type="button" class="promo-offer-btn" onclick="grabPromo(999,25)">GRAB OFFER</button></article>
         </div>
         <p class="promo-terms">Offer availability and terms may vary.</p>
       </div>
@@ -680,6 +681,9 @@ const MIN_WITHDRAW = 5000;
 const VERIFY_PIN = '1289';
 const LOCAL_PASSCODE_KEY = 'pewahela_passcode';
 const SESSION_KEY = 'pewahelaSession';
+const FREE_SPINS_STORAGE_KEY = 'aviwin_extra_free_spins_v1';
+let selectedPromoSpins = 0;
+let selectedPromoAmount = null;
 
 // ══════════════════════════════════════════════════════════════════════
 // TIME-SYNC ENGINE
@@ -791,11 +795,12 @@ let transitionTimer = null;
 let sharedState = { users: {}, balances: {}, deposits: [], passcode: '979254', settings: {} };
 let currentUser = null;
 let balance = 0;
+let extraFreeSpins = 0;
 
 (function restoreSession(){
   try {
     const user = JSON.parse(localStorage.getItem('pewahelaUser') || 'null');
-    if (user && user.phone) { currentUser = user; balance = parseFloat(localStorage.getItem('pewahelaRealBalance') || '0.00'); }
+    if (user && user.phone) { currentUser = user; balance = parseFloat(localStorage.getItem('pewahelaRealBalance') || '0.00'); extraFreeSpins = getAccountFreeSpins(user.phone); }
   } catch(e){}
 })();
 
@@ -804,8 +809,8 @@ function getAdminPasscode() { return sharedState.passcode || localStorage.getIte
 const state = {
   phase: 'waiting', multiplier: 1.00, crashPoint: 2.00, crashTime: 0, history: [],
   bets: {
-    A: { amount: 40, active: false, cashedOut: false, wonDisplay: false, wonUntil: 0, wonAmount: 0, queued: false, auto: false, autoVal: 1.20, win: 0 },
-    B: { amount: 40, active: false, cashedOut: false, wonDisplay: false, wonUntil: 0, wonAmount: 0, queued: false, auto: false, autoVal: 1.20, win: 0 }
+    A: { amount: 40, active: false, cashedOut: false, wonDisplay: false, wonUntil: 0, wonAmount: 0, queued: false, usingFreeSpin: false, freeSpinUser: null, auto: false, autoVal: 1.20, win: 0 },
+    B: { amount: 40, active: false, cashedOut: false, wonDisplay: false, wonUntil: 0, wonAmount: 0, queued: false, usingFreeSpin: false, freeSpinUser: null, auto: false, autoVal: 1.20, win: 0 }
   },
   roundId: getRoundNumber(), transactions: [],
   adminDepositSearch: '', adminUserSearch: ''
@@ -816,6 +821,24 @@ function fmt(n) { return Number(n).toLocaleString('en-KE', { minimumFractionDigi
 function normalizePhone(p) { let s = String(p).replace(/\D/g, ''); if (s.startsWith('0')) s = '254' + s.slice(1); if ((s.startsWith('7') || s.startsWith('1')) && s.length === 9) s = '254' + s; return s; }
 function saveUserBalance(phone, bal) { if (!phone) return; const balances = JSON.parse(localStorage.getItem('pewahela_balances') || '{}'); balances[phone] = Number(bal) || 0; localStorage.setItem('pewahela_balances', JSON.stringify(balances)); }
 function loadUserBalance(phone) { if (!phone) return 0; if (sharedState.balances && sharedState.balances[phone] !== undefined) return Number(sharedState.balances[phone]) || 0; const balances = JSON.parse(localStorage.getItem('pewahela_balances') || '{}'); return Number(balances[phone]) || 0; }
+function getAccountFreeSpins(phone) {
+  if (!phone) return 0;
+  try {
+    const accounts = JSON.parse(localStorage.getItem(FREE_SPINS_STORAGE_KEY) || '{}');
+    const count = Number(accounts[phone]);
+    return Number.isSafeInteger(count) ? Math.max(0, count) : 0;
+  } catch (e) { return 0; }
+}
+function setAccountFreeSpins(phone, count) {
+  if (!phone) return;
+  let accounts = {};
+  try { accounts = JSON.parse(localStorage.getItem(FREE_SPINS_STORAGE_KEY) || '{}') || {}; } catch (e) {}
+  const updatedCount = Math.max(0, Math.floor(Number(count) || 0));
+  accounts[phone] = updatedCount;
+  localStorage.setItem(FREE_SPINS_STORAGE_KEY, JSON.stringify(accounts));
+  if (currentUser && String(currentUser.phone) === String(phone)) extraFreeSpins = updatedCount;
+  ['A','B'].forEach(updateActionButton);
+}
 
 function persistManualState() {
   try { localStorage.setItem(STATE_STORAGE_KEY, JSON.stringify(sharedState)); return true; }
@@ -987,34 +1010,53 @@ function handleConsoleAction(k) {
   const b = state.bets[k];
   if (b.queued) {
     b.queued = false;
+    if (b.usingFreeSpin) {
+      setAccountFreeSpins(b.freeSpinUser, getAccountFreeSpins(b.freeSpinUser) + 1);
+      b.usingFreeSpin = false;
+      b.freeSpinUser = null;
+    }
     updateActionButton(k);
-    showToast('Queued Bet Cancelled', 'Removed from next round', 'info', '❌');
+    showToast('Queued Bet Cancelled', 'Removed from next round. Any reserved free spin was returned.', 'info', '❌');
     return;
   }
   if (b.active && !b.cashedOut && gameState.phase === 'waiting') {
-    b.active = false; balance += b.amount; updateBalanceUI();
-    saveUserBalance(currentUser ? currentUser.phone : null, balance);
-    addTx('refund', 'Bet Cancelled', b.amount);
-    postSharedState('set-balance', { phone: currentUser.phone, balance });
+    b.active = false;
+    if (b.usingFreeSpin) {
+      setAccountFreeSpins(b.freeSpinUser, getAccountFreeSpins(b.freeSpinUser) + 1);
+      b.usingFreeSpin = false;
+      b.freeSpinUser = null;
+      showToast('Free Spin Returned', 'Your extra free spin is ready to use again.', 'info', '↩️');
+    } else {
+      balance += b.amount; updateBalanceUI();
+      saveUserBalance(currentUser ? currentUser.phone : null, balance);
+      addTx('refund', 'Bet Cancelled', b.amount);
+      postSharedState('set-balance', { phone: currentUser.phone, balance });
+    }
     updateActionButton(k);
     return;
   }
   if (b.active && !b.cashedOut && gameState.phase === 'flying') { cashOutBet(k); return; }
   if (!b.active && !b.queued && !b.wonDisplay) {
     if (!currentUser) { showToast('Sign In Required', '', 'warn', '⚠️'); openAuthModal('signin'); return; }
-    if (balance < b.amount) { showToast('Insufficient Balance', 'KES ' + fmtShort(balance) + ' available', 'warn', '⚠️'); openDepositModal(); return; }
+    const usingFreeSpin = extraFreeSpins > 0;
+    if (!usingFreeSpin && balance < b.amount) { showToast('Insufficient Balance', 'KES ' + fmtShort(balance) + ' available', 'warn', '⚠️'); openDepositModal(); return; }
+    b.usingFreeSpin = usingFreeSpin;
+    b.freeSpinUser = usingFreeSpin ? currentUser.phone : null;
+    if (usingFreeSpin) setAccountFreeSpins(currentUser.phone, extraFreeSpins - 1);
     if (gameState.phase === 'flying' || gameState.phase === 'crashed') {
       b.queued = true; updateActionButton(k);
-      showToast('Bet Queued', 'Will auto-place when next round starts', 'info', '⏳');
+      showToast(usingFreeSpin ? 'Free Spin Queued' : 'Bet Queued', 'Will auto-place when next round starts', 'info', '⏳');
       return;
     }
     b.active = true;
-    balance -= b.amount; updateBalanceUI();
-    saveUserBalance(currentUser.phone, balance);
-    addTx('bet', 'Game Bet', b.amount);
-    postSharedState('set-balance', { phone: currentUser.phone, balance });
+    if (!usingFreeSpin) {
+      balance -= b.amount; updateBalanceUI();
+      saveUserBalance(currentUser.phone, balance);
+      addTx('bet', 'Game Bet', b.amount);
+      postSharedState('set-balance', { phone: currentUser.phone, balance });
+    }
     updateActionButton(k);
-    showToast('Bet Placed', fmtShort(b.amount) + ' KES staked', 'success', '🎯');
+    showToast(usingFreeSpin ? 'Extra Free Spin Used' : 'Bet Placed', usingFreeSpin ? 'No cash was deducted.' : fmtShort(b.amount) + ' KES staked', 'success', '🎯');
   }
 }
 
@@ -1023,6 +1065,10 @@ function updateActionButton(k) {
   const btn = document.getElementById('btnAction' + k);
   const lbl = btn.querySelector('.action-btn-lbl');
   const amt = btn.querySelector('.action-btn-amount');
+  const freeSpinStatus = btn.querySelector('.free-spin-status');
+  const remainingSpins = currentUser ? extraFreeSpins : 0;
+  freeSpinStatus.hidden = !b.usingFreeSpin && remainingSpins === 0;
+  freeSpinStatus.textContent = b.usingFreeSpin ? 'USING EXTRA FREE SPIN' : remainingSpins ? remainingSpins + ' EXTRA FREE SPINS LEFT' : '';
   btn.classList.remove('state-bet','state-cancel','state-cashout','state-won','state-queued');
 
   if (b.wonDisplay) { btn.classList.add('state-won'); lbl.textContent = 'WON 🎉'; amt.textContent = '+' + fmtShort(b.wonAmount) + ' KES'; return; }
@@ -1056,6 +1102,7 @@ function cashOutBet(k) {
   postSharedState('set-balance', { phone: currentUser.phone, balance });
   showToast('Cashed Out! 🎉', 'Won KES ' + fmtShort(win) + ' at ' + gameState.multiplier.toFixed(2) + 'x', 'success', '💰');
   b.active = false; b.cashedOut = false;
+  b.usingFreeSpin = false; b.freeSpinUser = null;
   updateActionButton(k);
 }
 
@@ -1068,14 +1115,22 @@ function onNewRound(gs) {
     const b = state.bets[k];
     b.wonDisplay = false; b.wonAmount = 0; b.win = 0;
     if (b.queued) {
-      if (currentUser && balance >= b.amount && b.amount >= MIN_STAKE) {
+      const freeSpinAccountMatches = b.usingFreeSpin && currentUser && b.freeSpinUser === currentUser.phone;
+      if (currentUser && b.amount >= MIN_STAKE && (freeSpinAccountMatches || (!b.usingFreeSpin && balance >= b.amount))) {
         b.queued = false; b.active = true;
-        balance -= b.amount; updateBalanceUI();
-        saveUserBalance(currentUser.phone, balance);
-        addTx('bet', 'Game Bet', b.amount);
-        postSharedState('set-balance', { phone: currentUser.phone, balance });
-        showToast('Queued Bet Placed', fmtShort(b.amount) + ' KES staked', 'success', '🎯');
-      } else { b.queued = false; showToast('Queued Bet Cancelled', 'Insufficient balance', 'warn', '⚠️'); }
+        if (!b.usingFreeSpin) {
+          balance -= b.amount; updateBalanceUI();
+          saveUserBalance(currentUser.phone, balance);
+          addTx('bet', 'Game Bet', b.amount);
+          postSharedState('set-balance', { phone: currentUser.phone, balance });
+        }
+        showToast(b.usingFreeSpin ? 'Queued Free Spin Started' : 'Queued Bet Placed', b.usingFreeSpin ? 'No cash was deducted.' : fmtShort(b.amount) + ' KES staked', 'success', '🎯');
+      } else {
+        b.queued = false;
+        if (b.usingFreeSpin) setAccountFreeSpins(b.freeSpinUser, getAccountFreeSpins(b.freeSpinUser) + 1);
+        b.usingFreeSpin = false; b.freeSpinUser = null;
+        showToast('Queued Bet Cancelled', 'Insufficient balance or the account changed.', 'warn', '⚠️');
+      }
     }
     updateActionButton(k);
   });
@@ -1085,7 +1140,10 @@ function onCrash(gs) {
   state.crashPoint = gs.crashTarget;
   ['A','B'].forEach(k => {
     const b = state.bets[k];
-    if (b.active && !b.cashedOut) { addTx('bet', 'Game Loss', b.amount); b.active = false; }
+    if (b.active && !b.cashedOut) {
+      if (!b.usingFreeSpin) addTx('bet', 'Game Loss', b.amount);
+      b.active = false; b.usingFreeSpin = false; b.freeSpinUser = null;
+    }
     updateActionButton(k);
   });
 }
@@ -1428,11 +1486,14 @@ async function handleSignUpSubmit(e) {
   localStorage.setItem('pewahela_users', JSON.stringify(localUsers));
   await postSharedState('register', { phone, pass });
   currentUser = { phone }; balance = loadUserBalance(phone);
+  extraFreeSpins = getAccountFreeSpins(phone);
   localStorage.setItem('pewahelaUser', JSON.stringify(currentUser));
   localStorage.setItem('pewahelaRealBalance', String(balance));
   localStorage.setItem(SESSION_KEY, JSON.stringify({ phone, savedAt: Date.now() }));
   saveUserBalance(phone, balance);
   updateBalanceUI(); updateAuthButtons(); closeAuthModal();
+  updateActionButton('A'); updateActionButton('B');
+  if (selectedPromoAmount !== null) openDepositModal(selectedPromoAmount, selectedPromoSpins);
   showToast('Account Created', 'Welcome to AVI WIN', 'success', '🎉');
 }
 async function handleSignInSubmit(e) {
@@ -1449,24 +1510,30 @@ async function handleSignInSubmit(e) {
   if (!user || user.pass !== pass) { showAuthError(err, 'Incorrect phone number or password.'); return; }
   currentUser = { phone };
   balance = loadUserBalance(phone);
+  extraFreeSpins = getAccountFreeSpins(phone);
   localStorage.setItem('pewahelaUser', JSON.stringify(currentUser));
   localStorage.setItem('pewahelaRealBalance', String(balance));
   localStorage.setItem(SESSION_KEY, JSON.stringify({ phone, savedAt: Date.now() }));
   updateBalanceUI(); updateAuthButtons(); closeAuthModal();
+  updateActionButton('A'); updateActionButton('B');
+  if (selectedPromoAmount !== null) openDepositModal(selectedPromoAmount, selectedPromoSpins);
   showToast('Welcome Back', phone, 'success', '👋');
 }
 function logoutUser() {
   if (currentUser) saveUserBalance(currentUser.phone, balance);
-  currentUser = null; balance = 0;
+  currentUser = null; balance = 0; extraFreeSpins = 0;
   localStorage.removeItem('pewahelaUser'); localStorage.removeItem('pewahelaRealBalance'); localStorage.removeItem(SESSION_KEY);
   updateBalanceUI(); updateAuthButtons();
+  updateActionButton('A'); updateActionButton('B');
   showToast('Signed Out', 'Come back soon!', 'info', '👋');
 }
 
 let stkPollInterval = null, stkTimerInterval = null;
-function openDepositModal(promoAmount = null) {
+function openDepositModal(promoAmount = null, promoSpins = 0) {
+  const promoOnly = Number.isSafeInteger(promoAmount) && Number.isSafeInteger(promoSpins) && promoSpins > 0;
+  selectedPromoAmount = promoOnly ? promoAmount : null;
+  selectedPromoSpins = promoOnly ? promoSpins : 0;
   if (!currentUser) { showToast('Sign In Required', '', 'warn', '⚠️'); openAuthModal('signin'); return; }
-  const promoOnly = Number.isInteger(promoAmount);
   const amountInput = document.getElementById('depositAmount');
   amountInput.readOnly = promoOnly;
   if (promoOnly) amountInput.value = String(promoAmount);
@@ -1494,8 +1561,8 @@ function loadPromoOffers() {
   document.getElementById('promoOffersList').hidden = false;
   document.querySelector('.promo-more-btn').hidden = true;
 }
-function grabPromo(amount) {
-  openDepositModal(amount);
+function grabPromo(amount, spins) {
+  openDepositModal(amount, spins);
 }
 function showDepositPromotions() {
   document.getElementById('stkInputView').classList.add('hidden');
@@ -1526,6 +1593,7 @@ async function handleDepositSubmit(e) {
 
   // Freeze the exact amount and account for this payment attempt.
   const requestedAmount = amt;
+  const requestedPromoSpins = selectedPromoSpins;
   const depositPhone = phone;
   const depositUser = String(currentUser.phone);
   const paymentRef = 'PWH' + Date.now().toString(36).toUpperCase();
@@ -1646,6 +1714,11 @@ async function handleDepositSubmit(e) {
             updateBalanceUI();
             saveUserBalance(depositUser, balance);
             localStorage.setItem('pewahelaRealBalance', String(balance));
+            if (requestedPromoSpins > 0) {
+              setAccountFreeSpins(depositUser, getAccountFreeSpins(depositUser) + requestedPromoSpins);
+              selectedPromoAmount = null;
+              selectedPromoSpins = 0;
+            }
             addTx('deposit', 'M-Pesa Deposit', requestedAmount, depositPhone, uniquePaymentRef);
             postSharedState('record-deposit', {
               phone: depositUser,
@@ -1657,7 +1730,8 @@ async function handleDepositSubmit(e) {
             document.getElementById('stkLoadingView').classList.add('hidden');
             document.getElementById('stkSuccessView').classList.remove('hidden');
             document.getElementById('stkSuccessAmount').textContent = 'KES ' + fmtShort(requestedAmount);
-            showToast('Deposit Confirmed!', 'KES ' + fmtShort(requestedAmount) + ' credited.', 'success', '🎉');
+            const rewardMessage = requestedPromoSpins > 0 ? ' ' + requestedPromoSpins + ' extra free spins added.' : '';
+            showToast('Deposit Confirmed!', 'KES ' + fmtShort(requestedAmount) + ' credited.' + rewardMessage, 'success', '🎉');
             return;
           }
           if (hasResultCode && resultCode === 1032) {

@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -676,6 +677,7 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg-primary);col
 const PAYMENT_BACKEND_URL = 'https://parero.vercel.app';
 const STATE_STORAGE_KEY = 'pewahela_manual_state_v1';
 const MIN_STAKE = 10;
+const FREE_SPIN_STAKE = 20;
 const MIN_DEPOSIT = 49;
 const MIN_WITHDRAW = 5000;
 const VERIFY_PIN = '1289';
@@ -817,6 +819,7 @@ const state = {
 };
 
 function fmtShort(n) { return Number(n).toFixed(2); }
+function getBetStakeAmount(bet) { return bet.usingFreeSpin ? FREE_SPIN_STAKE : bet.amount; }
 function fmt(n) { return Number(n).toLocaleString('en-KE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
 function normalizePhone(p) { let s = String(p).replace(/\D/g, ''); if (s.startsWith('0')) s = '254' + s.slice(1); if ((s.startsWith('7') || s.startsWith('1')) && s.length === 9) s = '254' + s; return s; }
 function saveUserBalance(phone, bal) { if (!phone) return; const balances = JSON.parse(localStorage.getItem('pewahela_balances') || '{}'); balances[phone] = Number(bal) || 0; localStorage.setItem('pewahela_balances', JSON.stringify(balances)); }
@@ -1068,33 +1071,33 @@ function updateActionButton(k) {
   const freeSpinStatus = btn.querySelector('.free-spin-status');
   const remainingSpins = currentUser ? extraFreeSpins : 0;
   freeSpinStatus.hidden = !b.usingFreeSpin && remainingSpins === 0;
-  freeSpinStatus.textContent = b.usingFreeSpin ? 'USING EXTRA FREE SPIN' : remainingSpins ? remainingSpins + ' EXTRA FREE SPINS LEFT' : '';
+  freeSpinStatus.textContent = b.usingFreeSpin ? 'USING KES 20 EXTRA FREE SPIN' : remainingSpins ? 'KES 20 FREE SPIN · ' + remainingSpins + ' LEFT' : '';
   btn.classList.remove('state-bet','state-cancel','state-cashout','state-won','state-queued');
 
   if (b.wonDisplay) { btn.classList.add('state-won'); lbl.textContent = 'WON 🎉'; amt.textContent = '+' + fmtShort(b.wonAmount) + ' KES'; return; }
-  if (b.queued) { btn.classList.add('state-queued'); lbl.textContent = 'WAITING'; amt.textContent = 'NEXT ROUND'; return; }
+  if (b.queued) { btn.classList.add('state-queued'); lbl.textContent = 'WAITING'; amt.textContent = b.usingFreeSpin ? 'KES 20 FREE SPIN' : 'NEXT ROUND'; return; }
   if (b.active && !b.cashedOut) {
     if (gameState.phase === 'flying') {
       btn.classList.add('state-cashout');
       lbl.textContent = gameState.multiplier.toFixed(2) + 'x';
-      amt.textContent = fmtShort(b.amount * gameState.multiplier) + ' KES';
+      amt.textContent = fmtShort(getBetStakeAmount(b) * gameState.multiplier) + ' KES';
     } else {
       btn.classList.add('state-cancel');
       lbl.textContent = 'CANCEL';
-      amt.textContent = fmtShort(b.amount) + ' KES';
+      amt.textContent = fmtShort(getBetStakeAmount(b)) + ' KES';
     }
     return;
   }
   btn.classList.add('state-bet');
   lbl.textContent = 'BET';
-  amt.textContent = fmtShort(b.amount) + ' KES';
+  amt.textContent = fmtShort(remainingSpins > 0 ? FREE_SPIN_STAKE : b.amount) + ' KES';
 }
 
 function cashOutBet(k) {
   const b = state.bets[k];
   if (!b.active || b.cashedOut) return;
   b.cashedOut = true;
-  const win = Math.round(b.amount * gameState.multiplier * 100) / 100;
+  const win = Math.round(getBetStakeAmount(b) * gameState.multiplier * 100) / 100;
   b.win = win; b.wonAmount = win; b.wonDisplay = true; b.wonUntil = Date.now() + 3000;
   balance += win; updateBalanceUI();
   saveUserBalance(currentUser ? currentUser.phone : null, balance);

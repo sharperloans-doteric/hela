@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pewahela | Play & Win</title>
+<title>Avi Win | Play & Win</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -24,7 +24,7 @@
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg-primary);color:var(--text-light);min-height:100vh;padding-bottom:80px;overflow-x:hidden}
 .hidden{display:none!important}
-.app-shell{max-width:520px;margin:0 auto;position:relative}
+.app-shell{max-width:520px;margin:0 auto;position:relative;z-index:2}
 .top-header{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:var(--bg-primary);border-bottom:1px solid var(--border-soft);position:sticky;top:0;z-index:100}
 .brand-logo{font-family:'Outfit',sans-serif;font-weight:800;font-size:20px;color:#f59e0b;text-decoration:none;cursor:pointer;user-select:none;letter-spacing:-0.3px}
 .header-right{display:flex;align-items:center;gap:8px}
@@ -175,6 +175,22 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg-primary);col
 .promo-deposit-btn span{font-size:20px}
 .promo-terms{font-size:10px;color:#b6c0cd;text-align:center;padding:2px 8px 0}
 .promo-form-back{border:0;background:transparent;color:#ffe500;font:700 12px 'Plus Jakarta Sans',sans-serif;padding:0;margin:0 0 14px;cursor:pointer}
+.christmas-site-flower{position:fixed;z-index:1;pointer-events:none;color:#d83b48;font-size:34px;line-height:1;opacity:.62;text-shadow:0 1px 5px rgba(0,0,0,.7)}
+.christmas-site-flower:after{content:'✦';position:absolute;inset:10px 0 0;text-align:center;font-size:12px;color:#f6cb62;text-shadow:none}
+.christmas-site-flower.left{top:92px;left:6px}
+.christmas-site-flower.right{right:7px;bottom:92px;font-size:28px}
+.promo-seasonal-art{position:relative;min-height:110px;margin-bottom:12px;padding:14px 90px 14px 15px;overflow:hidden;background:linear-gradient(112deg,#123d35,#175d48 58%,#a72c38);border:1px solid rgba(255,255,255,.18);display:flex;flex-direction:column;justify-content:center;gap:6px}
+.promo-seasonal-art strong{font:800 19px 'Outfit',sans-serif;color:#fff4c0;position:relative;z-index:1}
+.promo-seasonal-art p{font-size:12px;color:#fff;position:relative;z-index:1}
+.promo-flower{position:absolute;width:60px;height:60px;border-radius:50%;background:repeating-conic-gradient(#d22f40 0deg 22deg,#ef6670 22deg 45deg);right:15px;top:17px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
+.promo-flower:after{content:'';position:absolute;inset:21px;border-radius:50%;background:#f4d36a;border:3px solid #fff0b0}
+.promo-flower.second{right:53px;top:49px;transform:scale(.62)}
+.promo-offer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;background:#2c3b4d;border:1px solid rgba(255,255,255,.08);border-radius:7px;margin-bottom:8px}
+.promo-offer-copy{min-width:0}
+.promo-offer-copy strong{display:block;color:#ffe500;font:800 16px 'Outfit',sans-serif;margin-bottom:3px}
+.promo-offer-copy span{font-size:12px;color:#d7deea;line-height:1.4}
+.promo-offer-btn{flex:0 0 auto;padding:10px 12px;border:0;border-radius:5px;background:#ffe500;color:#30302a;font:800 11px 'Outfit',sans-serif;cursor:pointer}
+.promo-offers-list[hidden]{display:none}
 @media(max-width:420px){.promo-modal-content{max-height:94vh}.promo-body{padding:12px 10px 18px}.promo-card{padding:12px}.promo-intro{min-height:128px}.promo-intro h4{font-size:20px}.promo-more-btn{flex-basis:94px}.promo-art{min-height:132px;padding:12px}}
 @keyframes modalIn{from{opacity:0;transform:translateY(24px) scale(0.96)}to{opacity:1;transform:translateY(0) scale(1)}}
 .modal-title{font-family:'Outfit',sans-serif;font-size:19px;font-weight:800;text-align:center;margin-bottom:6px}
@@ -272,6 +288,8 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg-primary);col
 </style>
 </head>
 <body>
+<span class="christmas-site-flower left" aria-hidden="true">✿</span>
+<span class="christmas-site-flower right" aria-hidden="true">✿</span>
 
 <div class="toast-container" id="toastContainer"></div>
 
@@ -289,7 +307,7 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg-primary);col
 <div class="app-shell">
   <header class="top-header">
     <div class="header-left">
-      <a href="#" class="brand-logo" id="brandLogo">PEWAHELA</a>
+      <a href="#" class="brand-logo" id="brandLogo">AVI WIN</a>
     </div>
     <div class="header-right">
       <div class="header-actions">
@@ -303,7 +321,7 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg-primary);col
 
   <aside class="sidebar-drawer hidden" id="sidebarDrawer">
     <div style="padding:16px;border-bottom:1px solid var(--border-soft);display:flex;justify-content:space-between;align-items:center;">
-      <h3 style="font-family:'Outfit';font-size:16px;font-weight:800;">PEWAHELA Menu</h3>
+      <h3 style="font-family:'Outfit';font-size:16px;font-weight:800;">AVI WIN Menu</h3>
       <button style="background:transparent;border:none;color:var(--text-gray);font-size:24px;cursor:pointer;" onclick="toggleSidebarMenu()">×</button>
     </div>
     <div style="padding:16px;flex:1;overflow-y:auto;">
@@ -340,18 +358,18 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg-primary);col
           <div class="console-row-main">
             <div class="bet-inputs-left">
               <div class="bet-input-spin">
-                <button class="btn-spin-adj" onclick="adjustConsoleBet('A', -50)">-</button>
-                <input type="number" id="betAmountA" class="bet-val-input" value="40" min="400">
-                <button class="btn-spin-adj" onclick="adjustConsoleBet('A', 50)">+</button>
+                <button class="btn-spin-adj" onclick="adjustConsoleBet('A', -10)">-</button>
+                <input type="number" id="betAmountA" class="bet-val-input" value="40" min="10">
+                <button class="btn-spin-adj" onclick="adjustConsoleBet('A', 10)">+</button>
               </div>
               <div class="bet-quick-row">
-                <button class="btn-quick-stake" onclick="setConsoleBet('A',400)">400</button>
-                <button class="btn-quick-stake" onclick="setConsoleBet('A',600)">600</button>
-                <button class="btn-quick-stake" onclick="setConsoleBet('A',800)">800</button>
-                <button class="btn-quick-stake" onclick="setConsoleBet('A',1000)">1000</button>
+                <button class="btn-quick-stake" onclick="setConsoleBet('A',10)">10</button>
+                <button class="btn-quick-stake" onclick="setConsoleBet('A',40)">40</button>
+                <button class="btn-quick-stake" onclick="setConsoleBet('A',100)">100</button>
+                <button class="btn-quick-stake" onclick="setConsoleBet('A',200)">200</button>
               </div>
             </div>
-            <button class="btn-console-action state-bet" id="btnActionA" onclick="handleConsoleAction('A')"><span class="action-btn-lbl">BET</span><span class="action-btn-amount">400.00 KES</span></button>
+            <button class="btn-console-action state-bet" id="btnActionA" onclick="handleConsoleAction('A')"><span class="action-btn-lbl">BET</span><span class="action-btn-amount">40.00 KES</span></button>
           </div>
           <div class="console-row-auto">
             <div class="auto-toggle-wrap"><span>AUTO CASH OUT</span><label class="switch-toggle"><input type="checkbox" id="autoToggleA" onchange="toggleAutoCashout('A')"><span class="switch-slider"></span></label></div>
@@ -363,18 +381,18 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg-primary);col
           <div class="console-row-main">
             <div class="bet-inputs-left">
               <div class="bet-input-spin">
-                <button class="btn-spin-adj" onclick="adjustConsoleBet('B', -50)">-</button>
-                <input type="number" id="betAmountB" class="bet-val-input" value="400" min="400">
-                <button class="btn-spin-adj" onclick="adjustConsoleBet('B', 50)">+</button>
+                <button class="btn-spin-adj" onclick="adjustConsoleBet('B', -10)">-</button>
+                <input type="number" id="betAmountB" class="bet-val-input" value="40" min="10">
+                <button class="btn-spin-adj" onclick="adjustConsoleBet('B', 10)">+</button>
               </div>
               <div class="bet-quick-row">
-                <button class="btn-quick-stake" onclick="setConsoleBet('B',400)">400</button>
-                <button class="btn-quick-stake" onclick="setConsoleBet('B',600)">600</button>
-                <button class="btn-quick-stake" onclick="setConsoleBet('B',800)">800</button>
-                <button class="btn-quick-stake" onclick="setConsoleBet('B',1000)">1000</button>
+                <button class="btn-quick-stake" onclick="setConsoleBet('B',10)">10</button>
+                <button class="btn-quick-stake" onclick="setConsoleBet('B',40)">40</button>
+                <button class="btn-quick-stake" onclick="setConsoleBet('B',100)">100</button>
+                <button class="btn-quick-stake" onclick="setConsoleBet('B',200)">200</button>
               </div>
             </div>
-            <button class="btn-console-action state-bet" id="btnActionB" onclick="handleConsoleAction('B')"><span class="action-btn-lbl">BET</span><span class="action-btn-amount">400.00 KES</span></button>
+            <button class="btn-console-action state-bet" id="btnActionB" onclick="handleConsoleAction('B')"><span class="action-btn-lbl">BET</span><span class="action-btn-amount">40.00 KES</span></button>
           </div>
           <div class="console-row-auto">
             <div class="auto-toggle-wrap"><span>AUTO CASH OUT</span><label class="switch-toggle"><input type="checkbox" id="autoToggleB" onchange="toggleAutoCashout('B')"><span class="switch-slider"></span></label></div>
@@ -398,7 +416,7 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg-primary);col
     </div>
 
     <div class="glass-card hidden" id="walletSection">
-      <div class="wallet-card-header"><h3>PEWAHELA Wallet</h3><p>Fund or cash out your gaming account</p></div>
+      <div class="wallet-card-header"><h3>AVI WIN Wallet</h3><p>Fund or cash out your gaming account</p></div>
       <div class="wallet-balance-big">
         <span>Account Wallet Balance</span>
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
@@ -435,7 +453,7 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg-primary);col
 
   <footer class="bottom-footer">
     <p style="font-size:11px;max-width:320px;margin:0 auto 10px;">Automated M-Pesa push API systems hosted for local multiplayer crash gaming.</p>
-    <p>© 2026 PEWAHELA Gaming Ltd. Strictly 18+ to play.</p>
+    <p>© 2026 AVI WIN. Strictly 18+ to play.</p>
     <p class="security-text">🔒 Powered by Spribe</p>
   </footer>
 
@@ -453,27 +471,29 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg-primary);col
     <div id="stkPromoView">
       <header class="promo-header">
         <button type="button" class="promo-back-btn" onclick="closeDepositModal()" aria-label="Close promotions">&#8249;</button>
-        <h3>Promotions</h3>
+        <h3>Aviwin Christmas Offers</h3>
       </header>
       <div class="promo-body">
         <article class="promo-card promo-intro">
           <div class="promo-intro-copy">
-            <p class="promo-eyebrow">PEWAHELA OFFERS</p>
-            <h4>Daily Rewards: Extra Free Spins</h4>
-            <p>Deposit KES 999 and get 25 extra free spins.</p>
+            <p class="promo-eyebrow">AVIWIN CHRISTMAS OFFERS</p>
+            <h4>Grab yours today</h4>
+            <p>Christmas treats are here: deposit from KES 149 and get up to 25 extra free spins.</p>
           </div>
-            <button type="button" class="promo-more-btn" onclick="grabPromo()">GRAB PROMO</button>
+            <button type="button" class="promo-more-btn" onclick="loadPromoOffers()">LOAD MORE OFFERS</button>
         </article>
-        <article class="promo-card promo-reward-card">
-          <div class="promo-art" role="img" aria-label="Purple and gold daily rewards artwork">
-            <span class="promo-art-label">PEWAHELA DAILY REWARDS</span>
-            <span class="promo-dice" aria-hidden="true">&#127922;</span>
-            <strong class="promo-art-title">DICE DECO</strong>
-          </div>
-          <h4>Daily Rewards: Extra Free Spins</h4>
-          <p>Deposit KES 999 and get 25 extra free spins on Dice Deco. Play, spin, and win every day at Pewahela.</p>
-          <button type="button" class="promo-deposit-btn" onclick="grabPromo()">GRAB PROMO <span aria-hidden="true">&#8594;</span></button>
-        </article>
+        <div class="promo-offers-list" id="promoOffersList" hidden>
+          <article class="promo-seasonal-art" aria-label="Aviwin Christmas offers with red Christmas flowers">
+            <span class="promo-flower" aria-hidden="true"></span><span class="promo-flower second" aria-hidden="true"></span>
+            <strong>Aviwin Christmas Offers</strong><p>Grab yours today and enjoy extra free spins.</p>
+          </article>
+          <article class="promo-offer"><div class="promo-offer-copy"><strong>KES 149 Deposit</strong><span>Get 5 extra free spins</span></div><button type="button" class="promo-offer-btn" onclick="grabPromo(149)">GRAB OFFER</button></article>
+          <article class="promo-offer"><div class="promo-offer-copy"><strong>KES 199 Deposit</strong><span>Get 8 extra free spins</span></div><button type="button" class="promo-offer-btn" onclick="grabPromo(199)">GRAB OFFER</button></article>
+          <article class="promo-offer"><div class="promo-offer-copy"><strong>KES 299 Deposit</strong><span>Get 10 extra free spins</span></div><button type="button" class="promo-offer-btn" onclick="grabPromo(299)">GRAB OFFER</button></article>
+          <article class="promo-offer"><div class="promo-offer-copy"><strong>KES 499 Deposit</strong><span>Get 15 extra free spins</span></div><button type="button" class="promo-offer-btn" onclick="grabPromo(499)">GRAB OFFER</button></article>
+          <article class="promo-offer"><div class="promo-offer-copy"><strong>KES 799 Deposit</strong><span>Get 20 extra free spins</span></div><button type="button" class="promo-offer-btn" onclick="grabPromo(799)">GRAB OFFER</button></article>
+          <article class="promo-offer"><div class="promo-offer-copy"><strong>KES 999 Deposit</strong><span>Get 25 extra free spins</span></div><button type="button" class="promo-offer-btn" onclick="grabPromo(999)">GRAB OFFER</button></article>
+        </div>
         <p class="promo-terms">Offer availability and terms may vary.</p>
       </div>
     </div>
@@ -484,9 +504,9 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg-primary);col
       <form onsubmit="handleDepositSubmit(event)">
         <div class="form-group">
           <label class="input-label">Amount (KES)</label>
-          <div class="input-with-prefix"><span class="input-prefix">KES</span><input type="number" id="depositAmount" placeholder="Min 100" min="100" required></div>
+          <div class="input-with-prefix"><span class="input-prefix">KES</span><input type="number" id="depositAmount" placeholder="Min 49" min="49" required></div>
           <div id="depositAmountPresets" style="display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:8px;">
-            <button type="button" class="topup-preset-btn" onclick="document.getElementById('depositAmount').value=100">100</button>
+            <button type="button" class="topup-preset-btn" onclick="document.getElementById('depositAmount').value=49">49</button>
             <button type="button" class="topup-preset-btn" onclick="document.getElementById('depositAmount').value=500">500</button>
             <button type="button" class="topup-preset-btn" onclick="document.getElementById('depositAmount').value=1000">1K</button>
             <button type="button" class="topup-preset-btn" onclick="document.getElementById('depositAmount').value=2500">2.5K</button>
@@ -533,7 +553,7 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg-primary);col
     </div>
     <div id="authSignUpView" class="hidden">
       <h3 class="modal-title">Create Account</h3>
-      <p class="auth-subtitle">Join PEWAHELA</p>
+      <p class="auth-subtitle">Join AVI WIN</p>
       <form onsubmit="handleSignUpSubmit(event)">
         <div id="signUpError" class="auth-error-msg hidden"></div>
         <div class="form-group"><label class="input-label">Phone Number</label><div class="auth-input-wrapper"><span class="country-flag-prefix">🇰🇪</span><input type="tel" id="signUpPhone" class="auth-input-field" placeholder="07XXXXXXXX" required></div></div>
@@ -550,7 +570,7 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg-primary);col
 
 <div class="modal-overlay" id="adminPredictorModal">
   <div class="modal-content admin-modal-content">
-    <h3 class="modal-title" style="color:var(--accent);font-size:18px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:14px;">🚀 PEWAHELA Admin Control Center</h3>
+    <h3 class="modal-title" style="color:var(--accent);font-size:18px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:14px;">🚀 AVI WIN Admin Control Center</h3>
     <div class="admin-tab-headers">
       <button class="admin-tab-btn active" id="adminTabBtnPredictor" onclick="switchAdminTab('predictor')">Predictor</button>
       <button class="admin-tab-btn" id="adminTabBtnDeposits" onclick="switchAdminTab('deposits')">Deposits</button>
@@ -652,11 +672,10 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg-primary);col
 </div>
 
 <script>
-const PAYMENT_BACKEND_URL = 'https://tilo-three.vercel.app';
-// Browser-only account and wallet demo state; stored locally on this device.
+const PAYMENT_BACKEND_URL = 'https://parero.vercel.app';
 const STATE_STORAGE_KEY = 'pewahela_manual_state_v1';
-const MIN_STAKE = 20;
-const MIN_DEPOSIT = 100;
+const MIN_STAKE = 10;
+const MIN_DEPOSIT = 49;
 const MIN_WITHDRAW = 5000;
 const VERIFY_PIN = '1289';
 const LOCAL_PASSCODE_KEY = 'pewahela_passcode';
@@ -785,8 +804,8 @@ function getAdminPasscode() { return sharedState.passcode || localStorage.getIte
 const state = {
   phase: 'waiting', multiplier: 1.00, crashPoint: 2.00, crashTime: 0, history: [],
   bets: {
-    A: { amount: MIN_STAKE, active: false, cashedOut: false, wonDisplay: false, wonUntil: 0, wonAmount: 0, queued: false, auto: false, autoVal: 1.20, win: 0 },
-    B: { amount: MIN_STAKE, active: false, cashedOut: false, wonDisplay: false, wonUntil: 0, wonAmount: 0, queued: false, auto: false, autoVal: 1.20, win: 0 }
+    A: { amount: 40, active: false, cashedOut: false, wonDisplay: false, wonUntil: 0, wonAmount: 0, queued: false, auto: false, autoVal: 1.20, win: 0 },
+    B: { amount: 40, active: false, cashedOut: false, wonDisplay: false, wonUntil: 0, wonAmount: 0, queued: false, auto: false, autoVal: 1.20, win: 0 }
   },
   roundId: getRoundNumber(), transactions: [],
   adminDepositSearch: '', adminUserSearch: ''
@@ -1414,7 +1433,7 @@ async function handleSignUpSubmit(e) {
   localStorage.setItem(SESSION_KEY, JSON.stringify({ phone, savedAt: Date.now() }));
   saveUserBalance(phone, balance);
   updateBalanceUI(); updateAuthButtons(); closeAuthModal();
-  showToast('Account Created', 'Welcome to PEWAHELA', 'success', '🎉');
+  showToast('Account Created', 'Welcome to AVI WIN', 'success', '🎉');
 }
 async function handleSignInSubmit(e) {
   e.preventDefault();
@@ -1445,11 +1464,12 @@ function logoutUser() {
 }
 
 let stkPollInterval = null, stkTimerInterval = null;
-function openDepositModal(promoOnly = false) {
+function openDepositModal(promoAmount = null) {
   if (!currentUser) { showToast('Sign In Required', '', 'warn', '⚠️'); openAuthModal('signin'); return; }
+  const promoOnly = Number.isInteger(promoAmount);
   const amountInput = document.getElementById('depositAmount');
   amountInput.readOnly = promoOnly;
-  if (promoOnly) amountInput.value = '999';
+  if (promoOnly) amountInput.value = String(promoAmount);
   document.getElementById('depositAmountPresets').classList.toggle('hidden', promoOnly);
   document.getElementById('stkModal').classList.add('active');
   document.getElementById('stkPromoView').classList.add('hidden');
@@ -1463,13 +1483,19 @@ function openDepositModal(promoOnly = false) {
 }
 function openPromotionModal() {
   document.getElementById('stkModal').classList.add('active');
+  document.getElementById('promoOffersList').hidden = true;
+  document.querySelector('.promo-more-btn').hidden = false;
   document.getElementById('stkPromoView').classList.remove('hidden');
   document.getElementById('stkInputView').classList.add('hidden');
   document.getElementById('stkLoadingView').classList.add('hidden');
   document.getElementById('stkSuccessView').classList.add('hidden');
 }
-function grabPromo() {
-  openDepositModal(true);
+function loadPromoOffers() {
+  document.getElementById('promoOffersList').hidden = false;
+  document.querySelector('.promo-more-btn').hidden = true;
+}
+function grabPromo(amount) {
+  openDepositModal(amount);
 }
 function showDepositPromotions() {
   document.getElementById('stkInputView').classList.add('hidden');
@@ -1710,7 +1736,7 @@ function showWithdrawAnim(amount, phone) {
 }
 function closeWithdrawAnim() { document.getElementById('withdrawAnimOverlay').classList.remove('show'); }
 
-const chatReplies = ["Hi! I'm Kash. How can I help?","Minimum deposit KES 200. Withdrawals KES 5,000.","Minimum stake KES 400.","Balance credits automatically after M-Pesa payment.","Play responsibly. 18+ only."];
+const chatReplies = ["Hi! I'm Kash. How can I help?","Minimum deposit KES 49. Withdrawals KES 5,000.","Minimum stake KES 10.","Balance credits automatically after M-Pesa payment.","Play responsibly. 18+ only."];
 let chatInitDone = false;
 function initChat() { if (chatInitDone) return; chatInitDone = true; ['chatMessages', 'chatMessagesMain'].forEach(id => { const el = document.getElementById(id); if (el && !el.children.length) { const d = document.createElement('div'); d.className = 'chat-msg bot'; d.textContent = "Hi! I'm Kash. Need help?"; el.appendChild(d); } }); }
 function sendUserMessage(e, targetId) {
@@ -1816,9 +1842,9 @@ async function handleAdminTopupAll() {
 }
 function renderAdminSettings() {
   const s = sharedState.settings || {};
-  document.getElementById('adminMinDeposit').value = s.minDeposit || 200;
+  document.getElementById('adminMinDeposit').value = s.minDeposit || 49;
   document.getElementById('adminMinWithdraw').value = s.minWithdraw || 5000;
-  document.getElementById('adminMinStake').value = s.minStake || 400;
+  document.getElementById('adminMinStake').value = s.minStake || 10;
   document.getElementById('adminNewPasscode').value = '';
 }
 async function handleAdminSettingsSubmit(e) {
